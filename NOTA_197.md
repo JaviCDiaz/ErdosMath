@@ -406,7 +406,7 @@ z ≺ y. Contradicción. ∎
 las dos clases de χ es permutable; en particular, la partición de ℕ en las clases de χ no es una solución de
 #197, para ningún ρ > 1 y ninguna fase θ.
 (Comparación con trabajos previos, véase §1; nada de ello se ha verificado aquí. Para ρ ≥ 2 toda racha
-contiene un intervalo [P, 2P − 1], así que "ninguna clase es permutable" ya se sigue en dos líneas del
+contiene un intervalo [P, 2P − 2], así que "ninguna clase es permutable" ya se sigue en dos líneas del
 Corolario I de Lopez; para ρ = 2 con la fase diádica, Kasel prueba que la partición no es solución. Para
 ρ = 2^{1/(2k+1)}, k ≥ 1, el resultado corresponde al Teorema 7.2 del borrador de Lopez ("ninguna clase es
 permutable"), y para ρ > √3 a su resultado "Run colourings" ("no ambas clases permutables"). El rango 1 < ρ ≤ √3 con log_ρ 2 no entero impar no
@@ -743,3 +743,5 @@ el caso B línea a línea, numéricamente (996 configuraciones) y por SAT (ρ = 
 instancias en las constantes del enunciado con m = 1). Objeciones menores atendidas: la frase "toda frontera
 lejana produce una ventana" omitía las hipótesis (añadidas); la comparación con trabajos previos no decía que
 para ρ ≥ 2 el resultado ya se sigue del Corolario I de Lopez (añadido); estado de revisión en la cabecera.
+Ronda de confirmación: una corrección más (el intervalo que contiene cada racha para ρ ≥ 2 es [P, 2P − 2]);
+sin objeciones abiertas.

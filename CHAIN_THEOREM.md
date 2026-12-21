@@ -123,7 +123,7 @@ boundary a carries a doubling window of length Z for one of the two classes when
 to a have length ≥ Z and the stretch just below 2a is monochromatic — even when doubling always changes the
 colour (NOTA_197.md, Corolario 6.6b).
 
-Relation to prior work (unverified drafts, see README): for ρ ≥ 2 every run contains an interval [P, 2P−1], so
+Relation to prior work (unverified drafts, see README): for ρ ≥ 2 every run contains an interval [P, 2P−2], so
 the statement already follows from Lopez's "Corollary I"; for ρ = 2 with the dyadic phase Kasel proved that
 the partition is not a solution; ρ = 2^{1/(2k+1)}, k ≥ 1, is Lopez's Theorem 7.2 and ρ > √3 his "run
 colourings" result. The range 1 < ρ ≤ √3 with log_ρ 2 not an odd integer does not appear there, as far as we
