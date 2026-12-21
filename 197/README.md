@@ -31,11 +31,13 @@ which can be listed (as a sequence of order type ω) with no monotone 3-term ari
    and arbitrary "inversion families"; three forbidden configurations for run colourings (y–2y, y–2y–3y,
    y–2y–3y–4y with the relevant runs linked).
 4. **Progression links (Lemmas 6.11–6.12, Theorem 6.13, Corollaries 6.14, 6.17) — (b).** The relative order
-   of two consecutive terms alternates along every arithmetic progression contained in a class. Hence two
-   intervals are linked as soon as a progression starting in them has two consecutive terms inside one
-   interval (the links of Theorems 6.3 and 6.9 are the orders ±1 and ±2). The same idea gives windows of order
-   n (if y, 2y, …, (n+1)y lie in the class, the runs of ny and (n+1)y cannot be linked) and second-order
-   inversions (the run of 2y cannot be linked to a run containing points 4y − t, t in the run of y).
+   of two consecutive terms alternates along every arithmetic progression contained in a class. Informally, for
+   runs long compared with the constants of the theorems (precise statements: the definition before Lemma
+   6.12, Corollaries 6.14 and 6.17): two intervals are linked as soon as the progressions starting in two of
+   their sub-intervals stay in the class and have two consecutive terms inside one interval (the links of
+   Theorems 6.3 and 6.9 are the orders ±1 and ±2); if y, 2y, …, (n+1)y lie in the class, the runs of ny and
+   (n+1)y cannot be linked ("windows of order n"); and the run of 2y cannot be linked to a run containing
+   points 4y − t, t in the run of y ("second-order inversions").
 5. **Doubling-invariant run structures (Corollaries 6.15–6.16) — (b).** For colourings by runs of length → ∞
    whose boundaries satisfy 2a_j − 1 ≤ a_{j+k} ≤ 2a_j: no solution with k ≤ 3; in particular **no pattern with
    one, two or three arcs per octave is a solution, whatever the cut points**. (k = 1 already follows from
@@ -70,11 +72,11 @@ exactly what is taken from where. In particular: lag ratio ≤ 3 (Lopez), common
 
 * The mathematics, code and write-up were produced by an AI model (Claude Fable 5.2, Anthropic, running in
   Claude Code) in sessions directed by JaviDev (GitHub: JaviCDiaz) on 2026-12-21.
-* Review: three independent AI reviewer agents (same model family) refereed the note adversarially over several
-  rounds, re-derived the proofs, checked Sharma's statement in the original paper, re-ran the experiments with
-  their own encodings and non-SAT checkers (`experiments/review_scratch*/`), and found and forced the
-  correction of several errors in earlier drafts (listed in section 9 of the note). The final rounds ended
-  with no open objections.
+* Review: three independent AI reviewer agents (same model family), each on one part of the note (§1–5; §6
+  up to 6.B; 6.C–6.D), refereed it adversarially over several rounds. Between them they re-derived the proofs,
+  checked Sharma's statement in the original paper, re-ran the experiments with their own encodings and
+  non-SAT checkers (`experiments/review_scratch*/`), and found and forced the correction of several errors in
+  earlier drafts (listed in section 9 of the note). The final rounds ended with no open objections.
 * **No human mathematician has checked any of this.** Treat every statement as unrefereed.
 
 ## Reproducing

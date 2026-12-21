@@ -1046,3 +1046,7 @@ precisiones en la versión de frontera de 6.14, el Marco de 6.D y la exploració
 las correcciones; el Complemento 6.13b y el Corolario 6.17 (añadidos tras la ronda 1) sin errores; cuatro
 objeciones menores de redacción, atendidas (descripción de las comprobaciones del revisor y de
 `check_second_order.py`, "equivale" por "da", "no tienen por qué reproducir").
+Ronda 3 (confirmación): la nota, sin objeciones abiertas; dos objeciones menores al README en inglés (las
+lecturas macroscópicas de 6.14 y 6.17 aparecían sin la advertencia "informalmente, para rachas largas"; la
+frase sobre los revisores les atribuía a los tres lo que hicieron entre todos), corregidas con el texto que
+propuso el revisor.
