@@ -2,7 +2,7 @@
 
 **Estado: resultados parciales. El problema #197 sigue abierto; esta nota NO lo resuelve.**
 
-Versión v7 — 2026-12-21. Publicada en https://github.com/JaviCDiaz/erdos-197-chain-theorem (sin revisión
+Versión v7 — 2026-12-21. Publicada en https://github.com/JaviCDiaz/ErdosMath (carpeta 197/) (sin revisión
 humana; producida con un modelo de IA, véase el README). Las secciones 1–5 pasaron tres rondas de revisión adversarial y la
 sección 6 seis rondas con otro revisor (tres hasta el Corolario 6.6, dos para la subsección 6.B y una para el
 caso B de 6.4 y el Corolario 6.6b, añadidos en la v7); todas terminaron sin objeciones abiertas (§9).
