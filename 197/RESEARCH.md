@@ -243,17 +243,40 @@ resueltas; ronda 3: SIN OBJECIONES ABIERTAS.
 - Conclusión provisional: para rachas macroscópicas, los únicos candidatos no excluidos viven en familias
   delgadas donde las desigualdades de enlace son igualdades o casi.
 
+## Sesión 4 (2026-12-21): familias frontera y publicación
+
+### Publicación
+- Repositorio público: https://github.com/JaviCDiaz/ErdosMath (una carpeta por problema; este trabajo en `197/`).
+- Enviado por el formulario de erdosproblemaday.com/submit como "resultado parcial verificado", problema 197,
+  firmado JaviDev, con consentimiento de publicación. Recibo Q3VXQ8; si se publica estará en
+  erdosproblemaday.com/submission/q3vxq8. El veredicto llega por correo.
+
+### Resultados nuevos (revisados, en la nota v7)
+- **Corolario 6.4 para todo ρ > 1** (nuevo caso B, ρ^q = 2 con q impar): clave — el conjunto temprano X puede
+  elegirse con mín X ≥ 2Z+2, y entonces el fondo de cada racha tiene una ventana de longitud Z hacia el tramo
+  justo debajo del doble de su inicio. Ya no depende del Teorema 7.2 de Lopez.
+- **Corolario 6.6b (ventana de frontera)**: en toda frontera lejana con rachas adyacentes largas y tramo
+  monocromático bajo 2a, una de las dos clases tiene una ventana; así las coloraciones "duplicar cambia de
+  clase" también tienen ventanas largas.
+
+### Visto pero NO escrito ni revisado
+- **Enlaces derivados (cierre por 3-AP)**: si (U,V) es un enlace con orden de árbol O (u ≺ v ⟺ res u <_O res v)
+  y T es una zona con 2v − t ∈ U para todo t ∈ T, v ∈ V, entonces (T,V) es un enlace con el mismo orden (regla
+  del punto medio; t ≡ u mód 2^{i+1}). El testigo es una forma afín en (t,v). El Teorema 6.9 debería valer igual
+  con enlaces derivados de cualquier profundidad. `config_scan2.py` lo implementa a nivel macroscópico: de los
+  33 patrones no excluidos sólo quedan 2, ambos con periodo P = 1.000 (duplicación exacta), que con márgenes
+  finos caerían bajo 6.6b salvo igualdad exacta.
+- Con margen interior 0.2 % (en vez de 3 %) el barrido ya excluye 28 de los 33 sin cierre.
+- Para patrones de duplicación exacta con k = 3 arcos por octava, las tres condiciones de "no enlace" no pueden
+  darse a la vez (llevan a |a₁| = |a₂| = 2|a₀| y |a₀| ≥ |a₁|), así que 6.3 + 6.6b los excluye todos; para k = 5
+  los no excluidos exigen igualdades entre arcos adyacentes.
+
 ## Siguiente paso concreto
 
-1. **Familias frontera**: (i) cadenas de fronteras con duplicación casi exacta (ξ → 2ξ + O(1)), donde no hay
-   ventanas largas: aquí valen el argumento de adyacencia (Lema 5.1) y los resultados exactos de Lopez
-   (Thm 7.2, R2*); falta un enunciado uniforme. (ii) Igualdad en la condición de enlace (hueco = racha vecina):
-   mejorar el margen 3Z del Teorema 6.3/6.9 (los datos SAT sugieren umbral hueco ≈ racha superior).
-2. **Teorema objetivo**: ninguna coloración por rachas macroscópicas (racha ≥ ε·posición) es solución.
-   Estrategia: demostrar que toda coloración así contiene W, C123 o C1234 salvo en las familias frontera, y
-   tratar éstas aparte. Hace falta un argumento estructural (no periódico), p. ej. extremal sobre la racha de
-   mayor razón.
-3. **Coloraciones difusas** (sin rachas largas en ninguna clase fija): sigue siendo el obstáculo de fondo.
-   Idea: aplicar 6.9 en subprogresiones a + dℕ con d creciente; falta sustituir "X temprano con todos los
-   residuos" cuando d es comparable a la escala.
-4. (Opcional) c = 4 en retardo acotado; certificados DRAT/LRAT; optimizar constantes Z.
+1. Escribir y revisar el **Teorema 6.9 con enlaces derivados** (cierre por 3-AP) y repetir el barrido con él.
+2. Teorema objetivo para rachas macroscópicas: con cierre por 3-AP una pareja enlazada "alcanza" todo lo que
+   esté a distancia menor que su envergadura; probar que en toda coloración por rachas macroscópicas alguna
+   clase tiene una componente gigante con una ventana (de 6.6b), salvo casos de igualdad exacta.
+3. Casos de igualdad exacta (hueco = racha vecina; arcos adyacentes iguales): mejorar el margen 3Z.
+4. Coloraciones difusas: sigue siendo el obstáculo de fondo.
+5. Cuando llegue el veredicto de erdosproblemaday (correo), anotarlo aquí y corregir lo que señalen.
