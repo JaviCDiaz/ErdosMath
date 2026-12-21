@@ -1,0 +1,61 @@
+$ python hole_test2.py 150 200 20 340
+M=150 runs=[150,200) U [220,340] lens=(50,121) hole=20 relations=42: orderable=False 1.0s
+$ python hole_test2.py 150 200 40 340
+M=150 runs=[150,200) U [240,340] lens=(50,101) hole=40 relations=42: orderable=False 0.8s
+$ python hole_test2.py 150 200 57 340
+M=150 runs=[150,200) U [257,340] lens=(50,84) hole=57 relations=42: orderable=False 0.9s
+$ python hole_test2.py 150 200 59 340
+M=150 runs=[150,200) U [259,340] lens=(50,82) hole=59 relations=42: orderable=False 1.4s
+$ python hole_test2.py 150 200 60 340
+M=150 runs=[150,200) U [260,340] lens=(50,81) hole=60 relations=42: orderable=False 1.0s
+$ python hole_test2.py 150 200 61 340
+M=150 runs=[150,200) U [261,340] lens=(50,80) hole=61 relations=42: orderable=True 1.4s
+$ python hole_test2.py 150 200 62 340
+M=150 runs=[150,200) U [262,340] lens=(50,79) hole=62 relations=42: orderable=True 0.7s
+$ python hole_test2.py 150 200 65 340
+M=150 runs=[150,200) U [265,340] lens=(50,76) hole=65 relations=42: orderable=True 0.4s
+$ python hole_test2.py 150 200 70 340
+M=150 runs=[150,200) U [270,340] lens=(50,71) hole=70 relations=42: orderable=True 0.3s
+$ python hole_test2.py 150 200 80 340
+M=150 runs=[150,200) U [280,340] lens=(50,61) hole=80 relations=42: orderable=True 0.2s
+$ python hole_test2.py 300 400 100 680
+M=300 runs=[300,400) U [500,680] lens=(100,181) hole=100 relations=82: orderable=False 5.6s
+$ python hole_test2.py 300 400 120 680
+M=300 runs=[300,400) U [520,680] lens=(100,161) hole=120 relations=82: orderable=False 15.2s
+$ python hole_test2.py 300 400 132 680
+M=300 runs=[300,400) U [532,680] lens=(100,149) hole=132 relations=82: orderable=False 12.1s
+$ python hole_test2.py 300 400 133 680
+M=300 runs=[300,400) U [533,680] lens=(100,148) hole=133 relations=82: orderable=True 9.3s
+$ python hole_test2.py 300 400 140 680
+M=300 runs=[300,400) U [540,680] lens=(100,141) hole=140 relations=82: orderable=True 2.0s
+$ python hole_gadget.py 40 1,2,3,5,8
+M=40 h=1: orderable for hole starts p in [41, 42, 82, 83]
+M=40 h=2: orderable for hole starts p in [41, 42, 81, 82, 83]
+M=40 h=3: orderable for hole starts p in [41, 42, 80, 81, 82, 83]
+M=40 h=5: orderable for hole starts p in [41, 42, 58, 59, 62, 78, 79, 80, 81]
+M=40 h=8: orderable for hole starts p in [41, 42, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 72, 75, 76, 77, 78]
+$ python geo_runs.py 1.5 500 12 40
+rho 1.5 run starts: [1, 2, 3, 4, 6, 8, 12, 18, 26, 39, 58, 87, 130, 195, 292, 438]
+  class 0: |S|=263 orderable=False 3.3s
+  class 1: |S|=237 orderable=False 2.3s
+$ python geo_runs.py 1.3 500 12 40
+rho 1.3 run starts: [1, 2, 3, 4, 5, 7, 9, 11, 14, 18, 24, 31, 40, 52, 67, 87, 113, 147, 191, 248, 322, 418]
+  class 0: |S|=237 orderable=False 1.8s
+  class 1: |S|=263 orderable=False 2.5s
+$ python geo_runs.py 1.19 400 12 40
+rho 1.19 run starts: [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 14, 17, 20, 23, 28, 33, 39, 46, 55, 66, 78, 93, 110, 131, 156, 185, 220, 262, 312, 371]
+  class 0: |S|=198 orderable=False 1.0s
+  class 1: |S|=202 orderable=False 1.0s
+$ python geo_runs.py 1.41421356 720 12 40
+rho 1.41421356 run starts: [1, 2, 3, 4, 6, 8, 12, 16, 23, 32, 46, 64, 91, 128, 182, 256, 363, 512]
+  class 0: |S|=426 orderable=False 9.7s
+  class 1: |S|=294 orderable=False 3.6s
+$ python geo_runs.py 1.25992105 500 12 40
+rho 1.25992105 run starts: [1, 2, 3, 4, 5, 6, 7, 9, 11, 13, 17, 21, 26, 33, 41, 51, 65, 81, 102, 129, 162, 204, 257, 323, 407]
+  class 0: |S|=274 orderable=False 3.5s
+  class 1: |S|=226 orderable=False 2.0s
+$ python chain_m1.py
+a=100: |S|=220 orderable=False 1.7s
+a=200: |S|=320 orderable=False 6.4s
+a=333: |S|=453 orderable=False 19.5s
+control without the early constraint: orderable = True

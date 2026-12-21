@@ -1,0 +1,4 @@
+n=84 c=2/1 sat=True build=0.0s total=0.8s clauses=80094
+n=85 c=2/1 sat=False build=0.0s total=0.7s clauses=82908
+n=134 c=5/2 sat=True build=0.1s total=24.0s clauses=417158
+n=135 c=5/2 sat=False build=0.2s total=22.7s clauses=426498

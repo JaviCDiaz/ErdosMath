@@ -1,0 +1,8 @@
+q=8 K1=4 rho=1.25: largest 2-colourable n=126; cuts below: 16 (a=2.00); total cuts 31 (a_max=3.88)
+q=8 K1=8 rho=1.25: largest 2-colourable n=190; cuts below: 15 (a=1.88); total cuts 28 (a_max=3.50)
+q=16 K1=4 rho=1.25: largest 2-colourable n=1262; cuts below: 26 (a=1.62); total cuts 31 (a_max=1.94)
+q=16 K1=8 rho=1.25: largest 2-colourable n=1566; cuts below: 24 (a=1.50); total cuts 28 (a_max=1.75)
+q=16 K1=4 rho=1.15: largest 2-colourable n=318; cuts below: 30 (a=1.88); total cuts 48 (a_max=3.00)
+q=32 K1=4 rho=1.12: largest 2-colourable n=1910; cuts below: 52 (a=1.62); total cuts 58 (a_max=1.81)
+q=32 K1=4 rho=1.08: largest 2-colourable n=542; cuts below: 57 (a=1.78); total cuts 83 (a_max=2.59)
+q=64 K1=4 rho=1.05: largest 2-colourable n=1054; cuts below: 98 (a=1.53); total cuts 125 (a_max=1.95)

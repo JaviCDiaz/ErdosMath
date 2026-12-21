@@ -1,0 +1,9 @@
+  n=200 sat=False 40.8s
+  n=142 sat=False 19.0s
+  n=113 sat=True 0.7s
+  n=127 sat=True 12.2s
+  n=134 sat=True 8.5s
+  n=138 sat=False 27.2s
+  n=136 sat=False 27.9s
+  n=135 sat=False 27.6s
+c=5/2: largest SAT n=134, first UNSAT n=135

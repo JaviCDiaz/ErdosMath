@@ -1,0 +1,100 @@
+q= 1 K1= 4 rho=1.5: largest 2-colourable n = 12
+q= 1 K1= 4 rho=2: largest 2-colourable n = 15
+q= 1 K1= 4 rho=3: largest 2-colourable n = 30
+q= 1 K1= 4 rho=4: largest 2-colourable n = 42
+q= 1 K1= 4 rho=8: largest 2-colourable n = 90
+q= 1 K1= 8 rho=1.5: largest 2-colourable n = 16
+q= 1 K1= 8 rho=2: largest 2-colourable n = 31
+q= 1 K1= 8 rho=3: largest 2-colourable n = 58
+q= 1 K1= 8 rho=4: largest 2-colourable n = 82
+q= 1 K1= 8 rho=8: largest 2-colourable n = 178
+q= 1 K1=16 rho=1.5: largest 2-colourable n = 32
+q= 1 K1=16 rho=2: largest 2-colourable n = 63
+q= 1 K1=16 rho=3: largest 2-colourable n = 114
+q= 1 K1=16 rho=4: largest 2-colourable n = 162
+q= 1 K1=16 rho=8: largest 2-colourable n = 354
+q= 1 K1=32 rho=1.5: largest 2-colourable n = 64
+q= 1 K1=32 rho=2: largest 2-colourable n = 127
+q= 1 K1=32 rho=3: largest 2-colourable n = 226
+q= 1 K1=32 rho=4: largest 2-colourable n = 322
+q= 1 K1=32 rho=8: largest 2-colourable n = 706
+q= 2 K1= 4 rho=1.5: largest 2-colourable n = 32
+q= 2 K1= 4 rho=2: largest 2-colourable n = 62
+q= 2 K1= 4 rho=3: largest 2-colourable n = 110
+q= 2 K1= 4 rho=4: largest 2-colourable n = 206
+q= 2 K1= 4 rho=8: largest 2-colourable n = 782
+q= 2 K1= 8 rho=1.5: largest 2-colourable n = 42
+q= 2 K1= 8 rho=2: largest 2-colourable n = 86
+q= 2 K1= 8 rho=3: largest 2-colourable n = 206
+q= 2 K1= 8 rho=4: largest 2-colourable n = 374
+q= 2 K1= 8 rho=8: largest 2-colourable n = 1526
+q= 2 K1=16 rho=1.5: largest 2-colourable n = 80
+q= 2 K1=16 rho=2: largest 2-colourable n = 166
+q= 2 K1=16 rho=3: largest 2-colourable n = 406
+q= 2 K1=16 rho=4: largest 2-colourable n = 742
+q= 2 K1=16 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 2 K1=32 rho=1.5: largest 2-colourable n = 158
+q= 2 K1=32 rho=2: largest 2-colourable n = 326
+q= 2 K1=32 rho=3: largest 2-colourable n = 806
+q= 2 K1=32 rho=4: largest 2-colourable n = 1478
+q= 2 K1=32 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1= 4 rho=1.5: largest 2-colourable n = 102
+q= 4 K1= 4 rho=2: largest 2-colourable n = 412
+q= 4 K1= 4 rho=3: largest 2-colourable n = 2924
+q= 4 K1= 4 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1= 4 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1= 8 rho=1.5: largest 2-colourable n = 126
+q= 4 K1= 8 rho=2: largest 2-colourable n = 414
+q= 4 K1= 8 rho=3: largest 2-colourable n = 1950
+q= 4 K1= 8 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1= 8 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1=16 rho=1.5: largest 2-colourable n = 222
+q= 4 K1=16 rho=2: largest 2-colourable n = 750
+q= 4 K1=16 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1=16 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1=16 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1=32 rho=1.5: largest 2-colourable n = 430
+q= 4 K1=32 rho=2: largest 2-colourable n = 1486
+q= 4 K1=32 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1=32 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q= 4 K1=32 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1= 4 rho=1.5: largest 2-colourable n = 846
+q= 8 K1= 4 rho=2: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1= 4 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1= 4 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1= 4 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1= 8 rho=1.5: largest 2-colourable n = 954
+q= 8 K1= 8 rho=2: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1= 8 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1= 8 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1= 8 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1=16 rho=1.5: largest 2-colourable n = 1278
+q= 8 K1=16 rho=2: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1=16 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1=16 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1=16 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1=32 rho=1.5: largest 2-colourable n = 2414
+q= 8 K1=32 rho=2: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1=32 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1=32 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q= 8 K1=32 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 4 rho=1.5: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 4 rho=2: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 4 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 4 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 4 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 8 rho=1.5: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 8 rho=2: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 8 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 8 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1= 8 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=16 rho=1.5: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=16 rho=2: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=16 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=16 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=16 rho=8: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=32 rho=1.5: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=32 rho=2: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=32 rho=3: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=32 rho=4: largest 2-colourable n = 3000  (>= nmax!)
+q=16 K1=32 rho=8: largest 2-colourable n = 3000  (>= nmax!)

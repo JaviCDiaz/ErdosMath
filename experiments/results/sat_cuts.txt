@@ -1,0 +1,4 @@
+A-cuts=[4, 16, 64] B-cuts=[4, 16, 64]: largest SAT n=102, first UNSAT n=103
+A-cuts=[4, 16, 64] B-cuts=[8, 32]: SAT at n=200
+A-cuts=[4, 16, 64] B-cuts=[6, 24, 96]: largest SAT n=115, first UNSAT n=116
+A-cuts=[4, 16, 64] B-cuts=[]: SAT at n=200

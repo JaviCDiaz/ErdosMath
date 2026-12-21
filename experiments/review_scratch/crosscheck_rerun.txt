@@ -1,0 +1,14 @@
+n=134 c=5/2 sat=True time=10.0s
+n=135 c=5/2 sat=False time=34.9s
+glucose4: n=84 c=2/1 sat=True (expected True) 0.9s
+glucose4: n=85 c=2/1 sat=False (expected False) 1.5s
+glucose4: n=134 c=5/2 sat=True (expected True) 48.8s
+glucose4: n=135 c=5/2 sat=False (expected False) 51.9s
+minisat22: n=84 c=2/1 sat=True (expected True) 0.5s
+minisat22: n=85 c=2/1 sat=False (expected False) 0.7s
+minisat22: n=134 c=5/2 sat=True (expected True) 31.9s
+minisat22: n=135 c=5/2 sat=False (expected False) 35.8s
+maplechrono: n=84 c=2/1 sat=True (expected True) 2.0s
+maplechrono: n=85 c=2/1 sat=False (expected False) 2.3s
+maplechrono: n=134 c=5/2 sat=True (expected True) 59.1s
+maplechrono: n=135 c=5/2 sat=False (expected False) 27.8s

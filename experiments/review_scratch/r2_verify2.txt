@@ -1,0 +1,26 @@
+c=1/1 n=9: brute=False sat=False
+c=1/1 n=10: brute=False sat=False
+c=1/1 n=11: brute=False sat=False
+c=1/1 n=12: brute=False sat=False
+c=1/1: checked n=3..12
+c=9/8 n=10: brute=False sat=False
+c=9/8 n=11: brute=False sat=False
+c=9/8 n=12: brute=False sat=False
+c=9/8: checked n=3..12
+c=5/4 n=18: brute=False sat=False
+c=5/4 n=19: brute=False sat=False
+c=5/4 n=20: brute=False sat=False
+c=5/4: checked n=3..20
+c=4/3 n=18: brute=False sat=False
+c=4/3 n=19: brute=False sat=False
+c=4/3 n=20: brute=False sat=False
+c=4/3: checked n=3..20
+c=3/2 n=35: brute=False sat=False
+c=3/2 n=36: brute=False sat=False
+c=3/2 n=37: brute=False sat=False
+c=3/2: checked n=3..37
+mismatches: 0
+
+real	0m0.893s
+user	0m0.000s
+sys	0m0.015s

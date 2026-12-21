@@ -1,0 +1,6 @@
+  n=220 sat=False 1106.1s
+  n=210 sat=False 1152.4s
+  n=205 sat=True 434.1s
+  n=207 sat=True 496.9s
+  n=208 sat=False 1240.1s
+c=3/1: largest SAT n=207, first UNSAT n=208

@@ -1,0 +1,16 @@
+c=1/1 n=8 sat=True witness_checked=True 0.0s
+c=1/1 n=9 sat=False witness_checked=False 0.0s
+c=9/8 n=9 sat=True witness_checked=True 0.0s
+c=9/8 n=10 sat=False witness_checked=False 0.0s
+c=5/4 n=17 sat=True witness_checked=True 0.0s
+c=5/4 n=18 sat=False witness_checked=False 0.0s
+c=4/3 n=17 sat=True witness_checked=True 0.0s
+c=4/3 n=18 sat=False witness_checked=False 0.0s
+c=3/2 n=34 sat=True witness_checked=True 0.0s
+c=3/2 n=35 sat=False witness_checked=False 0.0s
+c=5/3 n=51 sat=True witness_checked=True 0.0s
+c=5/3 n=52 sat=False witness_checked=False 0.0s
+c=2/1 n=84 sat=True witness_checked=True 0.5s
+c=2/1 n=85 sat=False witness_checked=False 1.2s
+c=5/2 n=134 sat=True witness_checked=True 8.4s
+c=5/2 n=135 sat=False witness_checked=False 28.8s

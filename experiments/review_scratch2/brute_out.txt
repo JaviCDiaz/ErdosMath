@@ -1,0 +1,15 @@
+n=1 theta=1 max_c odd-start=0 even-start=0
+n=2 theta=2 max_c odd-start=0 even-start=0
+n=3 theta=4 max_c odd-start=0 even-start=0
+n=4 theta=10 max_c odd-start=1 even-start=1
+n=5 theta=20 max_c odd-start=1 even-start=1
+n=6 theta=48 max_c odd-start=2 even-start=2
+n=7 theta=104 max_c odd-start=2 even-start=1
+n=8 theta=282 max_c odd-start=2 even-start=2
+n=9 theta=496 max_c odd-start=2 even-start=2
+n=10 theta=1066 max_c odd-start=3 even-start=3
+n=11 theta=2460 max_c odd-start=3 even-start=2
+n=12 theta=6128 max_c odd-start=3 even-start=3
+n=13 theta=12840 max_c odd-start=3 even-start=3
+n=14 theta=29380 max_c odd-start=4 even-start=4
+n=15 theta=74904 max_c odd-start=4 even-start=3

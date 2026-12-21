@@ -1,0 +1,16 @@
+$ python m23_test.py 100 12 262 280
+Y0=[100,111] J2=[192,262] (len 71) J3=[280,336] (len 57) hole=17 2u-a in J2: True, 3u-2a in J3: True: orderable=False 0.5s
+$ python m23_test.py 100 12 240 290
+Y0=[100,111] J2=[192,240] (len 49) J3=[290,336] (len 47) hole=49 2u-a in J2: True, 3u-2a in J3: True: orderable=True 0.2s
+$ python m23_test.py 100 12 225 291
+Y0=[100,111] J2=[192,225] (len 34) J3=[291,336] (len 46) hole=65 2u-a in J2: True, 3u-2a in J3: True: orderable=True 0.1s
+$ python m23_test.py 200 24 500 580
+Y0=[200,223] J2=[392,500] (len 109) J3=[580,672] (len 93) hole=79 2u-a in J2: True, 3u-2a in J3: True: orderable=False 2.3s
+$ python m23_test.py 200 24 450 590
+Y0=[200,223] J2=[392,450] (len 59) J3=[590,672] (len 83) hole=139 2u-a in J2: True, 3u-2a in J3: True: orderable=True 0.8s
+$ python m234_test.py 100 12 192 222 292 331 345 444
+Y0=[100,111] J2=[192,222] J3=[292,331] J4=[345,444] holes=(69,13) contains: True,True,True: orderable=False 1.0s
+$ python m234_test.py 100 12 192 222 292 331 388 441
+Y0=[100,111] J2=[192,222] J3=[292,331] J4=[388,441] holes=(69,56) contains: True,True,True: orderable=True 0.4s
+$ python m234_test.py 100 12 192 222 292 300 388 441
+Y0=[100,111] J2=[192,222] J3=[292,300] J4=[388,441] holes=(69,87) contains: True,False,True: orderable=True 0.2s

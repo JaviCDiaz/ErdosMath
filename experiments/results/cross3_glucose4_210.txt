@@ -1,0 +1,1 @@
+glucose4: n=210 c=3/1 sat=False 2464.2s

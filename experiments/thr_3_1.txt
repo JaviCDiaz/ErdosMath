@@ -1,0 +1,4 @@
+  n=280 sat=False 772.6s
+  n=240 sat=False 866.8s
+  n=220 sat=False 1004.5s
+  n=210 sat=False 962.1s

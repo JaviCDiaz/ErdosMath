@@ -1,0 +1,1 @@
+e=484 z=4 b=967 |S|=490 orderable=False 28.7s

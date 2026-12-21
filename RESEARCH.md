@@ -1,0 +1,259 @@
+# RESEARCH.md — Problema de Erdős #197
+
+Última actualización: 2026-12-21 (fin de sesión 1; nota v3 revisada, sin publicar)
+
+## Problema elegido
+
+**Erdős #197** (Erdős–Graham; Davis–Entringer–Graham–Simmons 1977, Concluding Remark 3).
+
+> ¿Puede partirse ℕ en dos conjuntos, cada uno de los cuales puede permutarse
+> (como sucesión de tipo de orden ω) de modo que evite progresiones aritméticas
+> monótonas de 3 términos?
+
+Enunciado formal (Formal Conjectures, `ErdosProblems/197.lean`):
+`∃ A B : Set ℕ, IsCompl A B ∧ (∃ f : ℕ ≃ A, ¬HasMonotoneAP (val ∘ f) 3) ∧ (∃ g : ℕ ≃ B, ¬HasMonotoneAP (val ∘ g) 3)`.
+
+Estado en la base de teorth/erdosproblems: **open** (sin solución formal ni informal).
+Nota: erdosproblems.com pide a agentes de IA no leerlo (robots, nov. 2026); no se ha consultado.
+
+### Por qué este problema
+- Admite exploración SAT y una respuesta SÍ sería una construcción explícita verificable.
+- Muy activo en 2026 (relevancia), pero la pregunta completa sigue abierta.
+
+## Estado del arte (verificar antes de citar; son preprints no revisados)
+
+- DEGS 1977: ℕ no es permutable; tres conjuntos bastan; preguntan si dos.
+- LeSaulnier–Vijay 2011: densidades α (sup. de densidad superior), β (inferior); conjeturas α=1/2, β=1/4 (refutadas).
+- Geneson, arXiv:2608.12604: α ≥ 2/3.
+- Kasel, arXiv:2609.02939: la partición diádica (bloques (2^{k-1},2^k] alternos) NO funciona:
+  S_A = ∪_{k par}(2^{k-1},2^k] no admite orden ω sin 3-AP monótonas. Lemas: obstrucción de órbitas,
+  "ray piercing" (a+2^k d ∈ B infinitas veces), zigzag en escaleras.
+- Lopez (nov. 2026, GitHub Alex-lop/erdos-195-197-paper): si v, v+1 ∈ S entonces [N, 2N−v+6] pierde un entero.
+- Peng, 2612.00104 (hexagonmath): tres conjuntos permutables R, B, E con R(X), B(X) = X/2 + O(X/log X),
+  E(X) = O(X/log X). Todo S permutable pierde ≥ δ_λ N enteros en [N, λN] si λ>2 (δ_3=1/33).
+  α ≤ 39/41, β ≤ 17/18. Orden: clave (⌊a+φ(n)⌋, φ(n)), φ = inversión de bits; etapas de razón creciente
+  2^{1000+240 log l}; E = entornos de las fronteras de color (anchura v/(log v)^100).
+- Sharma 2009: en una permutación sin 3-AP de [1,n], las primeras ⌊n/2⌋−6 entradas tienen la misma paridad (rigidez).
+
+**Pregunta abierta exacta**: eliminar el conjunto excepcional E (o demostrar que es imposible).
+
+## Reformulaciones propias (demostradas a mano, sencillas)
+
+1. **Regla de reflexión.** Un orden ≺ en S evita 3-AP monótonas ⟺ para toda AP x<y<z en S, x e z están
+   al mismo lado de y. Equivalente: definiendo asc(u,v) :⟺ u≺v para u<v, en toda AP los dos pasos
+   consecutivos tienen sentidos opuestos (alternancia a lo largo de toda AP contenida en S).
+2. **Orden global.** #197 ⟺ existe una permutación de ℕ (tipo ω) y una 2-coloración sin 3-AP
+   monocromática monótona (intercalar los dos órdenes). Para "lookahead" c (u≺v si v>cu) la unión de los
+   dos órdenes de clase con la relación de lookahead es acíclica (s_1<s_2<…<s_1 en un ciclo), así que el
+   orden global puede tomarse con el mismo lookahead.
+3. Ni A ni B contienen una AP infinita (copia afín de ℕ). Restringir una solución a una AP infinita da otra
+   instancia válida (autosimilitud).
+4. **Modelo macroscópico imposible.** Si el "tiempo" de colocación dependiera sólo de la escala (bloques =
+   uniones de intervalos colocados enteros), los bloques son cerrados por reflexión dentro de la clase ⇒
+   todas las rachas tienen igual longitud ⇒ contradicción. Luego el tiempo debe depender de la clase 2-ádica
+   (como en Peng) o la coloración debe tener estructura fina.
+5. **Conflicto de fronteras.** Con capas-intervalo L_j=[ξ_j,ξ_{j+1}) alternas y ξ_{j+1}=2ξ_j−w_j:
+   tipos de AP monocromática (x∈L_i, y∈L_j, z∈L_m): (b) i=j<m vacío si las longitudes crecen;
+   (c) i<j=m: vacío para x ≤ w_j; (d) i<j<m: existe sólo si x ≤ w_{j+1}−2, y en el tope de L_j, z en el
+   fondo de L_{j+2}. Evitar (c) y (d) a la vez sólo con la coloración exige
+   max X_{c̄} ≤ w ≤ min X_c alternadamente: imposible. Hay que resolver (d) con el orden (z ≺ y).
+
+## Experimentos (carpeta `experiments/`)
+
+| script | modelo | resultado |
+|---|---|---|
+| `sat_ratio.py`, `thresh.py` | M(n,c): coloración libre + órdenes por clase, u≺v si v>cu | c=2: SAT hasta n=84, UNSAT desde 85. c=5/2: SAT hasta 134, UNSAT desde 135. c=3: SAT en n=200, UNSAT en n=280 (umbral exacto pendiente). N(c) ≈ 21·c² |
+| `sat_global.py` | igual con orden global único | mismos umbrales (valida la reformulación 2); más lento de resolver |
+| `sat_lazy.py` | transitividad perezosa | correcto pero lento; descartado |
+| `sat_w.py` | W(K,F,n): [1,K] precede a (F,n] | SAT trivialmente (K=8,16,32, n=150): demasiado débil |
+| `sat_f.py` | lookahead general f(u) | f(u)=u²: SAT n=200 (no informativo a este tamaño) |
+
+Conclusión experimental: **no hay soluciones de lookahead acotado** para c ≤ 3 (y previsiblemente para ningún c);
+toda solución necesita lookahead no acotado (coherente con las etapas crecientes de Peng).
+Esto es evidencia numérica, no prueba.
+
+### Experimentos, tanda 2 (permutación fija, SAT sólo sobre la coloración; n hasta ~6000)
+
+Herramienta clave: `twocol.py` — fijada la permutación (clave de ordenación), la 2-colorabilidad del
+hipergrafo de 3-AP monótonas en [1,n] es un SAT de n variables (segundos para n≈3000).
+
+| familia de órdenes | resultado |
+|---|---|
+| etapa+φ (clave (etapa(v), φ(v)), φ = inversión de bits), **un** corte K | 2-colorable hasta n=6000 (pero SAT hace monocromática la 1ª etapa: caso degenerado) |
+| etapa+φ con **dos** cortes K1<K2 (K1≥2) | NO 2-colorable a partir de n≈3.1·K2 ([2,32]→102, [2,64]→198, [16,32]→70) |
+| tipo Peng: clave (⌊a(v)+φ(v)⌋, φ(v)), a = (#cortes ≤ v)/q, cortes geométricos | falla siempre cuando a alcanza ≈1.5–2 (q=1,2,4,8,16,32,64; ver `sweep_heights.py`, `sweep_q.py`) |
+| variantes de signo (⌊a±φ⌋, ±φ) (`sweep_var.py`) | mismos umbrales (±10%) |
+| claves suaves a(v)+φ(v) sin suelo, a=ε·log2 v (`sweep_smooth.py`) | fallan muy pronto (n≈14–314) |
+| esquemas de etapas con orden libre y coloración libre (`sat_stage.py`, `stage_thresh.py`) | cortes (4,16,64): UNSAT desde n=103; (4,16,32): 57; (4,16,100): 158 (≈1.6·K3); con etapas diminutas ((2,8,32),(4,8,16),(8,16,32)) SAT hasta 220 |
+| escaleras de dos pasos con retardo ([1,K1]≺(F1,n], [1,F1]≺(F2,n]) | SAT hasta n=230 en todos los casos probados (tamaño insuficiente) |
+| filas de lookahead necesarias para UNSAT en M(85,2) (`rows_core.py`) | u ∈ {1..15,18..21,24..26,29,30,32,34,36,42}: la obstrucción usa todas las escalas (≈6 generaciones) |
+
+Observaciones:
+- En las soluciones SAT para órdenes tipo Peng (a<1.5) aparecen **fronteras graduadas por clase 2-ádica**:
+  cada clase mod q cambia de color en su propio corte (patrones AAAB → ABAB → ABBB entre rachas puras).
+- En soluciones con orden libre, dentro de una etapa los bloques superiores preceden a los inferiores
+  ("z≈2y antes que y").
+- El fallo "en la segunda vuelta" (a≈1.5–2, o tercer corte) es universal en todas las familias probadas.
+  Para n ≤ 250 hay holgura O(1) (rigidez de Sharma permite ~7 excepciones), así que los SAT pequeños con
+  orden libre no reflejan el régimen asintótico.
+
+### Hechos estructurales adicionales (a mano; revisar antes de usar)
+
+6. **Juego de escaleras (equivalencia exacta).** #197 tiene respuesta NO ⟺ existe estrategia ganadora en el juego:
+   nosotros elegimos K_1, el adversario F_1 ≥ K_1, nosotros K_2 ≥ F_1, el adversario F_2, …; ganamos si para
+   algún r y n el modelo finito "[1,K_i] precede a (F_i,n], i ≤ r" (coloración y órdenes libres) es UNSAT.
+   (Determinación de juegos abiertos + compacidad.) Equivalente: existe solución ⟺ existe un "esquema de
+   etapas con retardo 2" para alguna sucesión de cortes.
+7. **Regla z-antes-que-y.** Si x precede a todo lo grande de su clase, entonces para y, 2y−x de la misma clase:
+   2y−x ≺ y. Con lookahead c: cadenas z_{j+1}=2z_j−x_j (x_j<z_j/c en la clase) tienen longitud < log2(c²/(c−1))+1.
+8. **Rigidez ⇒ cotas de rachas.** Si [a,b] ⊂ S y x ∈ S precede a [a,b] con x de la paridad "tardía" de [a,b],
+   entonces b ≤ 2a − x + 28. Con lookahead c: toda racha tiene razón ≤ 2 − 1/(2c) + o(1), y ninguna AP
+   monocromática a, a+d, …, b cumple b ≥ c·a + 16cd.
+9. Para la clave (T, φ): una terna (x temprana, y, z=2y−x en la misma losa) es mala ⟺ φ(y) < φ(x) ⟺
+   el primer bit i en que difieren x y z cumple i ≥ 1 y bit_{i−1}(z)=1.
+
+### Trabajo previo descubierto tarde (¡leer antes de reclamar novedad!)
+
+Lopez, "Monotone arithmetic progressions in lists of the integers: partial results on #195 and #197"
+(borrador 12-nov-2026, github.com/Alex-lop/erdos-195-197-paper, no revisado por humanos) ya contiene:
+- Teorema A [Lean]: no hay solución con razón de retardo < 2. Teorema B [SAT+LRAT]: tampoco con ≤ 3.
+  ⇒ mis umbrales N(2)=85, N(5/2)=135, N(3)≤240 **reproducen** esto (sólo los valores exactos son nuevos).
+- "Pull theorem" [Lean]: no hay solución con infinitos cortes comunes ⇒ mis esquemas de etapas ya estaban
+  descartados. Cortes distintos para cada lista: NO cubierto (abierto).
+- Teorema I, Gadgets P/F (rachas de razón 2 y 3/2), coloraciones log-periódicas, Kronecker, aleatorias,
+  cota de log-densidad 1/2 para uniones de intervalos de razón > 3/2; "ocho arcos": 494 tipos sin matar.
+- Condición necesaria [Lean]: para todo X grande hay y < X ≤ z < 2y de la misma clase con z ≺ y
+  (mi Lema 5.1 + Teorema I la reobtiene).
+- Lo que dicen que falta para un NO: una versión del Teorema I tolerante a puntos ausentes.
+
+### Lema de zona (mío, demostración completa en NOTA_197.md §5)
+Si X no tiene inversiones (y < X ≤ z < 2y, z ≺ y) y los elementos ≤ X₀ son tempranos, entonces
+((X+X₀)/2, X) es monocromático (argumento de adyacencia con patrones x∈A,x+2∈B y x'∈B,x'+2∈A).
+Con cortes comunes da una prueba corta del pull theorem módulo el Teorema I.
+Con cortes distintos las zonas pueden no solaparse (ejemplo: partición diádica) y el argumento no cierra.
+
+### Ley empírica para etapa+φ con dos cortes
+Mayor n 2-coloreable = 3K₂ − 2K₁ + 6 (exacto para K₁ ∈ {8,16,32}; error ≤ 7 en general). Ver `results/table_stagephi.txt`.
+
+## Entregable
+
+`NOTA_197.md`: nota de resultados parciales (caracterización por compacidad, umbrales exactos, obstrucciones
+para órdenes de tipo Peng, lema de zona). En revisión adversarial (subagente). **No publicar automáticamente.**
+
+### Revisión adversarial (subagente, dos rondas)
+
+- Ronda 1: demostraciones de §2 y §5 y código correctos. 5 objeciones mayores, todas atendidas:
+  conjetura 4.3 falsa (eliminada; mi "ley" 3K₂−2K₁+6 era artefacto de la muestra: barrido de 741 pares en
+  `results/scan_twocuts.txt`), cita de Peng (el id 2612.00104v1 es de hexagonmath, no de arXiv),
+  interpretación sobre Peng (rebajada: sólo clave común y parámetros pequeños), atribuciones a Lopez,
+  c=3 con un solo solver.
+- Ronda 2: 13/14 resueltas; nueva objeción mayor: `sat_cuts.py` forzaba 1∈A aunque los cortes de A y B
+  fueran distintos (ruptura de simetría inválida) ⇒ el dato "(4,16,64)/(8,32) UNSAT desde 179" era falso
+  (es SAT al menos hasta 200 con 1 en la clase de cortes (8,32)). Corregido el script; datos regenerados.
+- Lección: toda ruptura de simetría debe justificarse caso por caso; guardar testigos y registros de todo.
+
+### Valores finales del umbral de retardo acotado (coloración libre)
+
+N(1)=8, N(9/8)=9, N(5/4)=N(4/3)=17, N(3/2)=34, N(5/3)=51, N(2)=84, N(5/2)=134, N(3)=207.
+c=3: UNSAT en 208 (CaDiCaL) y en 210 con segunda codificación y con Glucose 4 (`results/global3_210.txt`,
+`results/cross3_glucose4_210.txt`).
+c=4, n=400: detenido sin respuesta tras ~2.3 h de CaDiCaL (inconcluso; N(4) podría superar 400).
+Ronda 3 de revisión: sin objeciones abiertas (sólo una línea de cabecera, corregida).
+
+## Valoración honesta (fin de sesión 1)
+
+- No hay solución completa. La pregunta se ha reducido a: ¿puede absorberse el conjunto excepcional de Peng?
+- Evidencia a favor de NO: todas las familias de órdenes estructurados y todos los modelos de lookahead
+  acotado mueren en la "segunda/tercera generación".
+- Evidencia a favor de SÍ: Peng llega a densidad 1; las obstrucciones finitas encontradas dependen de un
+  lookahead acotado y el caso general permite lookahead arbitrario.
+- **Bloqueo real**: no hay herramienta para tratar lookahead no acotado; SAT con orden libre sólo llega a
+  n≈250 y la obstrucción para razón c aparece en ≈21c².
+
+## Intentos fallidos / vías descartadas
+
+- Bloques geométricos [4^i, 2·4^i) con orden por bloques: falla (coincide con el teorema de Kasel).
+- Modelo macroscópico puro (punto 4): imposible.
+- Coloraciones basadas sólo en dígitos binarios (Thue–Morse etc.): violan "ray piercing".
+- Evitar los conflictos de frontera sólo con la coloración (punto 5): imposible.
+
+## Sesión 2 (2026-12-21, tras "Seguir con #197")
+
+### Claves distintas por clase: también fallan
+`twocol2.py`, `sweep2_stag.py`: clase A con clave (etapaA, ±φ) y clase B con (etapaB, ±φ), cortes alternos
+geométricos. Las 48 combinaciones probadas mueren hacia n ≈ 3·(segundo corte de A). El orden φ dentro de una
+etapa posterior a un segundo corte es letal también por clase.
+
+### RESULTADO NUEVO: teorema de la cadena (NOTA_197.md §6)
+Rigidez de Sharma (Cor. 2.7.2, verificado en el PDF original) en todos los niveles 2-ádicos + argumento de
+rangos ⇒ **no existe una cadena de intervalos de una clase I¹<…<I^m, con cada hueco más corto (margen 3Z) que
+uno de sus vecinos, que contenga una ventana de duplicación (Y ⊂ I¹, 2Y − X ⊂ I^m, X temprano con todos los
+residuos mód 2^D)**; constantes 2^D ≥ 2m, Z ≥ 15·4^D. Corolario: ninguna coloración por rachas geométricas
+(paridad de ⌊log_ρ n − θ⌋) es solución para ningún ρ>1 (caso log_ρ 2 entero impar: Lopez Thm 7.2).
+Idea clave de la prueba: un elemento exterior t se ordena respecto a los v de un bloque I con 2v−t ∈ I
+exactamente como dicta el árbol 2-ádico de I (Lema 6.2); encadenando por residuos (rango ≤ j tras j pasos)
+se obtiene y ≺ z, contra z ≺ y.
+Controles SAT: `hole_test2.py` (hueco tolerado hasta ≈ longitud de la racha superior), `geo_runs.py`
+(ρ = 1.19, 1.26, 1.3, 1.41, 1.5: ninguna clase ordenable ya en n ≤ 720).
+
+Revisión adversarial de §6 (segundo revisor independiente): ronda 1 sin errores en las demostraciones
+(comprobó Sharma en el original, el Lema 6.1 hasta n=224 y el teorema por SAT en sus constantes); 10
+objeciones de enunciado/citas resueltas; ronda 2: 6.6 correcto línea a línea, 3 objeciones menores
+resueltas; ronda 3: SIN OBJECIONES ABIERTAS.
+
+### Generalizaciones vistas pero NO escritas ni revisadas (siguiente trabajo)
+1. **Enlaces por alternancia a lo largo de APs**: en una AP a_1<…<a_r ⊂ S las orientaciones de pares
+   consecutivos alternan; así (u,v) con u∈I, v∈I' queda ligado al par (v+d, v+2d) si ambos caen en un mismo
+   intervalo L de S: u ≺ v ⟺ ρ(u) <_L ρ(v). El teorema de la cadena vale igual con estos enlaces (el argumento
+   de rangos admite órdenes arbitrarios O_j). `reach_scan2.py` lo implementa a nivel macroscópico.
+2. **Mecanismo del punto medio** (= Gadget F de Lopez visto desde aquí): si z=2y−x, w=(3y−x)/2, z_2=2y−x_2
+   están en un mismo intervalo I* de S con ρ(z) <_{I*} ρ(w) <_{I*} ρ(z_2): z ≺ w ⇒ (regla del punto medio en
+   (y,w,z) con z ≺ y) y ≺ w ≺ z_2 ≺ y, contradicción. Consecuencia: una racha [p,q] de S con q > 4p/3 fuerza
+   T ⊇ [2p/3, q/2] salvo una clase de residuos. Versión "con componentes": basta que w, z, z_2 estén en la
+   misma componente conexa.
+3. Barridos de patrones log-periódicos (`reach_scan.py`, `reach_scan2.py`, `survivor_scan.py`):
+   alcance simple deja ~5% de patrones; con enlaces generalizados ~2.4%; **0 de 120 supervivientes del
+   alcance simple pasan SAT** (n=400, elementos ≤12 antes que ≥40). Hay, pues, más mecanismos por formalizar.
+   Objetivo natural: TEOREMA "ninguna coloración por rachas macroscópicas (longitud ≥ ε·posición) es
+   solución", vía un cálculo de componentes + ventanas + puntos medios.
+4. Para coloraciones difusas (sin rachas largas en ninguna clase fija) nada de esto se aplica: sigue siendo
+   el obstáculo de fondo.
+
+## Sesión 3 (2026-12-21, tras "Extender a rachas")
+
+### Escrito y revisado: cadena generalizada (NOTA_197.md §6.B)
+- Lema 6.7 (alternancia en 4-AP), Lema 6.8 (enlaces α–δ con tabla de testigos), **Teorema 6.9** (cadena con
+  enlaces por 4-AP a través de un tercer intervalo y "familias de inversiones" Π en lugar de ventanas;
+  constantes 2^D ≥ 2m, Z ≥ 16·8^D), **Corolario 6.10**: (0) ventana generalizada, (a) configuración 1–2–3
+  (y, 2y, 3y en la clase con las rachas de 2y y 3y enlazadas), (b) 1–2–3–4 (rachas de 3y y 4y enlazadas).
+- Revisor (dos rondas): sin errores en las demostraciones; objeciones de enunciado/citas atendidas; SIN
+  OBJECIONES ABIERTAS.
+- Observación útil: TODO se reduce a tres reglas — ventana (x temprano ⇒ 2y−x ≺ y), reflexión (regla del
+  punto medio) y árbol 2-ádico dentro de un intervalo (Sharma). Los gadgets P y F de Lopez son casos
+  particulares de la cadena con m ≤ 2.
+
+### Exploración de patrones log-periódicos (heurística)
+- `config_scan.py` sobre 4000 patrones aleatorios: 3967 contienen W, C123 o C1234; 33 no.
+- Los 33 son casos límite (con 5 % de "inflación" todos caen): casi diádicos (dos arcos ≈ 1 octava), P ≈ 1 con
+  k impar (duplicar cambia de clase), y unos pocos con P ≈ 0.43–0.59, k impar.
+- `engine.py` (motor de inferencia con reflexiones hasta profundidad 3) no añade nada sobre C123/C1234 en los
+  casos probados; `run_core.py` muestra que el fallo SAT de un superviviente usa sólo 4 rachas + el bloque
+  temprano, con huecos casi iguales a las rachas vecinas (87 frente a 80): es un efecto de borde, no un
+  mecanismo nuevo.
+- Conclusión provisional: para rachas macroscópicas, los únicos candidatos no excluidos viven en familias
+  delgadas donde las desigualdades de enlace son igualdades o casi.
+
+## Siguiente paso concreto
+
+1. **Familias frontera**: (i) cadenas de fronteras con duplicación casi exacta (ξ → 2ξ + O(1)), donde no hay
+   ventanas largas: aquí valen el argumento de adyacencia (Lema 5.1) y los resultados exactos de Lopez
+   (Thm 7.2, R2*); falta un enunciado uniforme. (ii) Igualdad en la condición de enlace (hueco = racha vecina):
+   mejorar el margen 3Z del Teorema 6.3/6.9 (los datos SAT sugieren umbral hueco ≈ racha superior).
+2. **Teorema objetivo**: ninguna coloración por rachas macroscópicas (racha ≥ ε·posición) es solución.
+   Estrategia: demostrar que toda coloración así contiene W, C123 o C1234 salvo en las familias frontera, y
+   tratar éstas aparte. Hace falta un argumento estructural (no periódico), p. ej. extremal sobre la racha de
+   mayor razón.
+3. **Coloraciones difusas** (sin rachas largas en ninguna clase fija): sigue siendo el obstáculo de fondo.
+   Idea: aplicar 6.9 en subprogresiones a + dℕ con d creciente; falta sustituir "X temprano con todos los
+   residuos" cuando d es comparable a la escala.
+4. (Opcional) c = 4 en retardo acotado; certificados DRAT/LRAT; optimizar constantes Z.

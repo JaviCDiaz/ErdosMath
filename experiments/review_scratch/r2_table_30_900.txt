@@ -1,0 +1,2 @@
+n=2646 cuts=[30, 900] edges=405274 2-colourable=True
+n=2647 cuts=[30, 900] edges=405685 2-colourable=False
