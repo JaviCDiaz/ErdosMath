@@ -1,0 +1,12 @@
+point-wise progression links J1-J2 (full set), by order s: {3: 25}
+   order-3 pairs: [(132, 196), (133, 196), (134, 196), (134, 197), (135, 196), (135, 197), (135, 198), (136, 196), (136, 197), (136, 198), (136, 199), (137, 196), (137, 197), (137, 198), (137, 199), (138, 196), (138, 197), (138, 198), (138, 199), (138, 200), (139, 196), (139, 197), (139, 198), (139, 199), (139, 200)]
+point-wise progression links J1-J2 (cutL): {}
+full: |S|=175 orderable=False (3.7s)
+noM: |S|=165 orderable=True (6.6s)
+noX-forcing: |S|=175 orderable=True (2.8s)
+cutL: |S|=112 orderable=False (1.4s)
+cutL minus M: |S|=102 orderable=True (0.3s)
+cutL minus L: |S|=96 orderable=True (0.4s)
+cutL minus J2-top (keep 2Y-X only: [196,206]): |S|=81 orderable=True (0.1s)
+cutL, J1 cut to Y: |S|=76 orderable=True (0.2s)
+cutL without forcing: |S|=112 orderable=True (0.8s)

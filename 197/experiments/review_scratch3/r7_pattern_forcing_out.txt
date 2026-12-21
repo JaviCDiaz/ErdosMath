@@ -1,0 +1,7 @@
+n=500 E=12 F=60 widths=[0.1355, 0.1951, 0.206] class 1: |S|=263 orderable=False 3s
+n=500 E=12 F=250 widths=[0.1355, 0.1951, 0.206] class 1: |S|=263 orderable=False 5s
+n=500 E=5 F=250 widths=[0.1355, 0.1951, 0.206] class 1: |S|=263 orderable=False 6s
+n=500 E=12 F=400 widths=[0.1355, 0.1951, 0.206] class 1: |S|=263 orderable=False 8s
+n=500 E=2 F=60 widths=[0.1355, 0.1951, 0.206] class 1: |S|=263 orderable=True 4s
+n=500 E=12 F=250 widths=[0.1355, 0.1951, 0.206] class 0: |S|=237 orderable=False 4s
+n=500 E=0 F=60 widths=[0.1355, 0.1951, 0.206] class 1: |S|=263 orderable=True 4s

@@ -1,0 +1,22 @@
+   elements 3u-2a in S: 0
+scale 1 variant full: runs [('J1', 100, 139), ('J2', 196, 237), ('M', 253, 262), ('L', 310, 388)]
+   links J1-J2: pairs by order s: {3: 25}
+   links J2-M: pairs by order s: {-1: 110, 2: 95}
+   links J2-L: pairs by order s: {1: 12}
+   links M-L: pairs by order s: {1: 135}
+   |S| = 175 orderable = False
+   elements 3u-2a in S: 0
+scale 1 variant noM: runs [('J1', 100, 139), ('J2', 196, 237), ('L', 310, 388)]
+   links J2-L: pairs by order s: {1: 12}
+   |S| = 165 orderable = True
+   elements 3u-2a in S: 0
+scale 1 variant cutL: runs [('J1', 100, 139), ('J2', 196, 237), ('M', 253, 262), ('L', 310, 325)]
+   links J2-M: pairs by order s: {-1: 110}
+   |S| = 112 orderable = False
+   elements 3u-2a in S: 0
+scale 1 variant noX: runs [('J1', 100, 139), ('J2', 196, 237), ('M', 253, 262), ('L', 310, 388)]
+   links J1-J2: pairs by order s: {3: 25}
+   links J2-M: pairs by order s: {-1: 110, 2: 95}
+   links J2-L: pairs by order s: {1: 12}
+   links M-L: pairs by order s: {1: 135}
+   |S| = 175 orderable = True

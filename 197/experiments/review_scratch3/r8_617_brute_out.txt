@@ -1,0 +1,34 @@
+(2) residue bookkeeping of 6.17 (D=1..6): 294132 (rho_0, eta, zeta) cases ok; |E_eta| <= 2 always
+(3) 6.13b rank argument: 33000 random instances with N >= 2m+2, always >= 3 free last residues; with N = 2m the last residue had <= 2 candidates in 970 instances (so 2m+2 is used)
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9] I=[3,6] D=1: all 496 orders
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10] I=[2,7] D=2: all 1066 orders
+  S=[1, 2, 5, 6, 7, 8, 9, 10, 11] I=[5,8] D=1: all 1292 orders
+  S=[1, 2, 3, 6, 7, 8, 9, 13, 14, 15] I=[6,9] D=2: all 84260 orders
+  S=[1, 2, 4, 5, 6, 7, 9, 10, 11, 12] I=[4,7] D=1: all 8956 orders
+  S=[1, 3, 4, 5, 6, 8, 9, 10, 11] I=[3,6] D=2: all 3026 orders
+  S=[2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14] I=[5,8] D=2: all 10714 orders
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11] I=[2,4] D=1: all 1230 orders
+  S=[3, 4, 5, 7, 8, 9, 10, 11, 13, 14] I=[8,11] D=1: all 4210 orders
+  S=[1, 3, 4, 5, 7, 9, 10, 11] I=[9,11] D=2: all 360 orders
+  S=[1, 2, 3, 4, 6, 8, 10, 14, 15] I=[2,4] D=2: all 7008 orders
+  S=[2, 3, 5, 6, 7, 9, 10, 12, 13] I=[5,7] D=2: all 6214 orders
+  S=[2, 3, 4, 5, 6, 9, 10, 12, 13, 15] I=[2,6] D=2: all 29764 orders
+  S=[1, 2, 4, 6, 7, 8, 9, 11] I=[6,8] D=2: all 1864 orders
+  S=[1, 2, 5, 6, 7, 10, 11, 12, 14] I=[10,12] D=2: all 18816 orders
+  S=[1, 3, 5, 6, 7, 9, 10, 11, 12] I=[9,11] D=2: all 1602 orders
+  S=[2, 5, 7, 9, 10, 11, 12, 13, 14] I=[10,12] D=2: all 2382 orders
+  S=[1, 3, 4, 5, 6, 7, 9, 10, 11] I=[3,5] D=2: all 882 orders
+  S=[1, 3, 6, 8, 9, 10, 11, 12, 14, 15] I=[9,12] D=2: all 8138 orders
+  S=[3, 4, 5, 6, 7, 9, 11, 13, 14, 15] I=[3,5] D=1: all 4402 orders
+  S=[2, 3, 4, 5, 6, 8, 9, 11, 12, 13] I=[3,5] D=1: all 8134 orders
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11] I=[4,6] D=2: all 1230 orders
+  S=[1, 2, 4, 5, 6, 7, 9, 13] I=[4,6] D=2: all 886 orders
+  S=[2, 3, 4, 5, 6, 7, 8, 9, 10, 12] I=[3,9] D=2: all 1230 orders
+  S=[1, 3, 4, 5, 7, 8, 10, 11, 12] I=[10,12] D=1: all 3510 orders
+  S=[1, 2, 3, 4, 5, 6, 8, 9, 10, 11] I=[1,3] D=1: all 3774 orders
+  S=[1, 2, 3, 7, 8, 10, 12, 15] I=[1,3] D=1: all 7760 orders
+  S=[1, 2, 3, 4, 6, 7, 8, 9, 10, 11] I=[6,8] D=1: all 3774 orders
+  S=[1, 2, 3, 4, 5, 6, 7, 9, 10, 11] I=[1,4] D=2: all 1656 orders
+  S=[1, 3, 4, 5, 7, 8, 9, 10, 11] I=[9,11] D=1: all 930 orders
+(1) point-wise 6.17: 30 sets, 229566 orders (every set exhausted); checks {'t<z': 256136, 't>z': 436524, 'tree': 130464}; no violations
+exit 0

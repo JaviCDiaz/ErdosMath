@@ -1,0 +1,8 @@
+k=1:  {('s<=1,n=1,B', 'excluded'): 1, ('s<=6,n<=6,B', 'excluded'): 1}
+k=2:  {('s<=1,n=1,B', 'excluded'): 282, ('s<=6,n<=6,B', 'excluded'): 282}
+k=3:  {('s<=1,n=1,B', 'excluded'): 284, ('s<=6,n<=6,B', 'excluded'): 284}
+k=4:  {('s<=1,n=1,B', 'excluded'): 256, ('s<=6,n<=6,B', 'excluded'): 256}
+k=5:  {('s<=1,n=1,B', 'excluded'): 249, ('s<=6,n<=6,B', 'excluded'): 249}
+k=7:  {('s<=1,n=1,B', 'excluded'): 148, ('s<=6,n<=6,B', 'excluded'): 148}
+k=6:  {('s<=1,n=1,B', 'excluded'): 150, ('s<=1,n=1,B', 'none'): 22, ('s<=6,n<=6,B', 'excluded'): 172}
+k=8:  {('s<=1,n=1,B', 'excluded'): 44, ('s<=1,n=1,B', 'none'): 26, ('s<=6,n<=6,B', 'excluded'): 70}

@@ -1,0 +1,4 @@
+survivor pattern, margin 0.002: S2 sample hits 358 e.g. y=65.15 t=59.94 run(y)=33 run(2y)=39 run(4y-t)=43; distinct (run(2y),run(mu)) pairs: [(6, 10)]
+survivor pattern, margin 0.01: S2 sample hits 240 e.g. y=65.20 t=59.94 run(y)=33 run(2y)=39 run(4y-t)=43; distinct (run(2y),run(mu)) pairs: [(6, 10)]
+survivor pattern, margin 0.03: S2 sample hits 50 e.g. y=65.35 t=59.94 run(y)=33 run(2y)=39 run(4y-t)=43; distinct (run(2y),run(mu)) pairs: [(6, 10)]
+patterns 4000: S2 as in config_scan3 (no test of t < 2y): 3995;  S2 with t < 2y required: 3995

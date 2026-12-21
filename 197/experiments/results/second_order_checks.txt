@@ -1,0 +1,2 @@
+$ python check_second_order.py 1
+seed 1: orders 3; second-order checks 12459; no violations

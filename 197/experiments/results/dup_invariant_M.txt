@@ -1,0 +1,17 @@
+k= 2 h= 2: admissible M: None
+k= 3 h= 2: admissible M: None
+k= 4 h= 4: admissible M: None
+k= 5 h= 4: admissible M: None
+k= 6 h= 6: admissible M: (0, 3)
+k= 7 h= 6: admissible M: None
+k= 8 h= 8: admissible M: (0, 3)
+k= 9 h= 8: admissible M: (0, 3, 6)
+k=10 h=10: admissible M: (0, 3)
+k=11 h=10: admissible M: (0, 3, 6)
+k=12 h=12: admissible M: (0, 3)
+k=13 h=12: admissible M: (0, 3, 6)
+k=14 h=14: admissible M: (0, 3)
+k=15 h=14: admissible M: (0, 3, 6)
+k=16 h=16: admissible M: (0, 3)
+k=17 h=16: admissible M: (0, 3, 6)
+k=18 h=18: admissible M: (0, 3)

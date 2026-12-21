@@ -1,0 +1,19 @@
+seed 1: distinct orders 7
+seed 2: distinct orders 5
+seed 3: distinct orders 7
+orders over the three seeds: 19  distinct overall: 19
+   second-order test I=(100,163) trial 0 forced window none: order found = True
+   second-order test I=(100,163) trial 1 forced window (136, 143): order found = False
+   second-order test I=(100,163) trial 2 forced window (154, 161): order found = False
+   second-order test I=(100,163) trial 3 forced window (151, 158): order found = False
+   second-order test I=(100,163) trial 4 forced window (148, 155): order found = False
+   second-order test I=(60,91) trial 0 forced window none: order found = True
+   second-order test I=(60,91) trial 1 forced window (68, 75): order found = False
+   second-order test I=(60,91) trial 2 forced window (63, 70): order found = False
+   second-order test I=(60,91) trial 3 forced window (75, 82): order found = False
+   second-order test I=(60,91) trial 4 forced window (74, 81): order found = False
+   second-order test I=(80,143) trial 0 forced window none: order found = True
+   second-order test I=(80,143) trial 1 forced window (121, 128): order found = False
+   second-order test I=(80,143) trial 2 forced window (104, 111): order found = False
+   second-order test I=(80,143) trial 3 forced window (130, 137): order found = False
+   second-order test I=(80,143) trial 4 forced window (93, 100): order found = False

@@ -1,0 +1,45 @@
+$ python pattern_sat.py 640 12 60 0.1236,0.0797,0.7967
+run starts: [1, 2, 3, 4, 5, 8, 9, 10, 16, 18, 19, 32, 35, 37, 64, 70, 74, 128, 140, 148, 256, 279, 295, 512, 558, 590]
+  class 0: |S|=363 orderable=False 7.2s
+  class 1: |S|=277 orderable=False 3.1s
+killed
+$ python pattern_sat.py 640 12 60 0.7199,0.2196,0.0605
+run starts: [1, 2, 4, 7, 8, 14, 16, 27, 31, 32, 53, 62, 64, 106, 123, 128, 211, 246, 256, 422, 491, 512]
+  class 0: |S|=296 orderable=False 3.1s
+  class 1: |S|=344 orderable=False 5.7s
+killed
+$ python pattern_sat.py 640 12 60 0.30,0.25,0.45
+run starts: [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 47, 64, 79, 94, 128, 158, 188, 256, 316, 375, 512, 631]
+  class 0: |S|=311 orderable=False 4.0s
+  class 1: |S|=329 orderable=False 6.0s
+killed
+$ python pattern_sat.py 640 12 60 0.5,0.2,0.3
+run starts: [1, 2, 3, 4, 6, 7, 8, 12, 13, 16, 23, 26, 32, 46, 52, 64, 91, 104, 128, 182, 208, 256, 363, 416, 512]
+  class 0: |S|=305 orderable=False 5.0s
+  class 1: |S|=335 orderable=False 6.5s
+killed
+$ python pattern_sat.py 640 12 60 0.2,0.5,0.3
+run starts: [1, 2, 3, 4, 5, 7, 8, 10, 13, 16, 19, 26, 32, 37, 52, 64, 74, 104, 128, 148, 208, 256, 295, 416, 512, 589]
+  class 0: |S|=312 orderable=False 5.4s
+  class 1: |S|=328 orderable=False 6.4s
+killed
+$ python pattern_sat.py 640 12 60 0.62,0.38
+run starts: [1, 2, 4, 7, 8, 13, 16, 25, 32, 50, 64, 99, 128, 197, 256, 394, 512]
+  class 0: |S|=409 orderable=False 9.2s
+  class 1: |S|=231 orderable=True 2.5s
+killed
+$ python pattern_sat.py 640 12 60 0.25,0.75
+run starts: [1, 2, 3, 4, 5, 8, 10, 16, 20, 32, 39, 64, 77, 128, 153, 256, 305, 512, 609]
+  class 0: |S|=200 orderable=False 1.4s
+  class 1: |S|=440 orderable=False 11.3s
+killed
+$ python pattern_sat.py 640 12 60 0.85,0.15
+run starts: [1, 2, 4, 8, 15, 16, 29, 32, 58, 64, 116, 128, 231, 256, 462, 512]
+  class 0: |S|=543 orderable=False 20.7s
+  class 1: |S|=97 orderable=True 0.1s
+killed
+$ python pattern_sat.py 640 12 60 1.0
+run starts: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
+  class 0: |S|=341 orderable=False 5.6s
+  class 1: |S|=299 orderable=False 3.8s
+killed

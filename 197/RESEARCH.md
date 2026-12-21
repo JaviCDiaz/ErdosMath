@@ -259,24 +259,68 @@ resueltas; ronda 3: SIN OBJECIONES ABIERTAS.
   monocromático bajo 2a, una de las dos clases tiene una ventana; así las coloraciones "duplicar cambia de
   clase" también tienen ventanas largas.
 
-### Visto pero NO escrito ni revisado
-- **Enlaces derivados (cierre por 3-AP)**: si (U,V) es un enlace con orden de árbol O (u ≺ v ⟺ res u <_O res v)
-  y T es una zona con 2v − t ∈ U para todo t ∈ T, v ∈ V, entonces (T,V) es un enlace con el mismo orden (regla
-  del punto medio; t ≡ u mód 2^{i+1}). El testigo es una forma afín en (t,v). El Teorema 6.9 debería valer igual
-  con enlaces derivados de cualquier profundidad. `config_scan2.py` lo implementa a nivel macroscópico: de los
-  33 patrones no excluidos sólo quedan 2, ambos con periodo P = 1.000 (duplicación exacta), que con márgenes
-  finos caerían bajo 6.6b salvo igualdad exacta.
-- Con margen interior 0.2 % (en vez de 3 %) el barrido ya excluye 28 de los 33 sin cierre.
-- Para patrones de duplicación exacta con k = 3 arcos por octava, las tres condiciones de "no enlace" no pueden
-  darse a la vez (llevan a |a₁| = |a₂| = 2|a₀| y |a₀| ≥ |a₁|), así que 6.3 + 6.6b los excluye todos; para k = 5
-  los no excluidos exigen igualdades entre arcos adyacentes.
+### Sesión 4b: enlaces derivados (nota v8, borrador LOCAL, sin publicar)
+El usuario pidió continuar con los enlaces derivados y **no publicar nada nuevo sin avisarle antes**.
+
+- **Formulación correcta del "cierre por 3-AP".** Reflejar una pareja (t,v) por cualquiera de sus extremos
+  nunca sale de la progresión t + kℤ(v−t); el cierre es, por tanto: *el orden de dos términos consecutivos
+  alterna a lo largo de toda progresión contenida en S* (Lema 6.11). Un **enlace de progresión de orden s**
+  (U,V,L,s) pide x_k = t + k(v−t) ∈ S entre los pares (x_0,x_1) y (x_s,x_{s+1}), y x_s, x_{s+1} ∈ L; da
+  t ≺ v ⟺ res t <_L res v (Lema 6.12). α, β, γ, δ son s = 1, −1, 2, −2. Teorema 6.13 = 6.9 con estos enlaces.
+- **Ventanas de orden n** (Cor. 6.14): y, 2y, …, (n+1)y en la clase ⇒ las rachas de ny y (n+1)y no pueden
+  estar enlazadas. n = 1, 2 son 6.10(0),(a); n = 3 coincide macroscópicamente con 6.10(b).
+- **Estructuras k-invariantes por duplicación** (6.D; sólo usa 6.3 + 6.6b): fronteras con
+  2a_j − 1 ≤ a_{j+k} ≤ 2a_j. Cor. 6.15: condición necesaria (alguna racha intermedia impar entre R_j y
+  R_{j+2⌊k/2⌋} es máximo local de longitud salvo 3Z). Cor. 6.16: **k ≤ 3 imposible** (todo patrón de 1, 2 ó 3
+  arcos por octava); k = 4, 5 exige rachas adyacentes casi iguales (λ_r = λ_{r+1} en patrones). Para k ≥ 6 la
+  condición puede cumplirse con desigualdades estrictas (p. ej. máximos locales en 0 y 3 mód 6).
+- **Barrido** `config_scan3.py` (|s| ≤ 6, C_n con n ≤ 6, ventanas de frontera): 3999 de 4000 excluidos. Queda
+  k = 3, P = 0.537, anchuras 0.1355, 0.1951, 0.2060 (componentes = ternas de rachas consecutivas; duplicar
+  desplaza 6 rachas). SAT a n = 700 (12/60) mata las dos clases igualmente.
+- **Comprobaciones**: `check_prog_lemma.py` (≈153 000 comprobaciones de 6.11 y ≈137 000 de 6.12, sin
+  violaciones). `prog_link_test.py`: instancia con un único enlace de orden 3 → sin orden; quitando el
+  intervalo intermedio M o la ventana → con orden.
+- **Hallazgo sin explicar (importante para el siguiente paso):** en `prog_link_test.py`, el control "cutL"
+  (J1=[100,139], J2=[196,237], M=[253,262], L'=[310,325], ventana {1..4} ≺ [100,103]) tampoco admite orden,
+  aunque no hay ningún enlace de progresión entre J1 y el resto; hacen falta M **y** L' (sin uno de los dos
+  hay orden). Subconjunto mínimo sin orden (82 elementos): usa casi todo J1 y J2, 255–258 y 260 de M, y
+  310, 312, 313 de L'. Es decir, hay inferencias que el Lema 6.12 no recoge. Idea no desarrollada: los
+  intervalos enlazados comparten el mismo orden de árbol (si t,t' ∈ U, v ∈ V con (U,V) enlazados, la
+  transitividad obliga a que <_{I} y <_{I'} coincidan en todos los pares no adyacentes), de modo que una
+  componente se comporta como un "intervalo virtual" con un único orden O, y una progresión cuyos dos términos
+  consecutivos caen en la misma *componente* (no en la misma racha) también enlazaría, para residuos
+  suficientemente separados en O. Requiere un argumento combinatorio nuevo (los residuos de los extremos quedan
+  acoplados por una aplicación afín) y no está comprobado que explique el caso cutL (J2 ∪ M sin L' sí admite
+  orden).
+
+- **Inversiones de segundo orden (ya escritas: Complemento 6.13b y Corolario 6.17 de la nota v8).** De la ventana (z = 2y − x ≺ y), del
+  orden de árbol del intervalo I de y (y ≺ t para t ∈ I con res y <_I res t, y ∉ Bad) y de la transitividad
+  sale z ≺ t; si μ = 2z − t ∈ S, la terna t < z < μ obliga a z ≺ μ. Macroscópicamente: **2y ≺ 4y − t para todo
+  t de la racha de y** (salvo una condición de residuos que deja libres casi todos los pares, porque res y es
+  libre vía x), de modo que la racha de 2y no puede estar enlazada con ninguna racha que contenga puntos
+  4y − t, t ∈ racha(y). C123 es el caso t ≈ y. En general: toda relación conocida p ≺ q, compuesta con el
+  orden de árbol de un intervalo y reflejada, da otra. Lo natural es un **cálculo de inferencia** con reglas
+  (ventana, árbol, transitividad, reflexión) cuya corrección se pruebe una vez (los residuos se transforman
+  de forma afín; hay que llevar conjuntos de pares de residuos admisibles), más una búsqueda automática de
+  derivaciones en el límite macroscópico que dé un certificado por patrón. `engine.py` (sesión 3) hacía algo
+  parecido sin residuos. Aviso: las instancias SAT pequeñas (rachas de 10–40 elementos) no sirven para
+  identificar mecanismos asintóticos, porque a esa escala la rigidez de Sharma es vacía (7 excepciones por
+  bloque).
+- Con S2 (6.17) en `config_scan3.py`, **los 4000 patrones de la muestra quedan excluidos** (heurístico).
+- Revisión adversarial de 6.C/6.D, ronda 1: ningún error en las demostraciones; 13 objeciones de texto
+  atendidas. La más importante: para k = 7 la condición de 6.15 NO puede cumplirse con desigualdades
+  estrictas (no hay conjunto de máximos locales admisible módulo 7), así que 6.16 gana el caso k = 7; sí puede
+  para k = 6 y 8 ≤ k ≤ 18 (`dup_invariant_M.py`).
 
 ## Siguiente paso concreto
 
-1. Escribir y revisar el **Teorema 6.9 con enlaces derivados** (cierre por 3-AP) y repetir el barrido con él.
-2. Teorema objetivo para rachas macroscópicas: con cierre por 3-AP una pareja enlazada "alcanza" todo lo que
-   esté a distancia menor que su envergadura; probar que en toda coloración por rachas macroscópicas alguna
-   clase tiene una componente gigante con una ventana (de 6.6b), salvo casos de igualdad exacta.
-3. Casos de igualdad exacta (hueco = racha vecina; arcos adyacentes iguales): mejorar el margen 3Z.
-4. Coloraciones difusas: sigue siendo el obstáculo de fondo.
-5. Cuando llegue el veredicto de erdosproblemaday (correo), anotarlo aquí y corregir lo que señalen.
+1. Cerrar la revisión adversarial de 6.C y 6.D (nota v8) y, sólo con permiso del usuario, publicar.
+2. Cálculo de inferencia general (reglas: ventana, árbol, transitividad, reflexión; residuos transformados de
+   forma afín), del que 6.13, 6.14 y 6.17 son casos; con búsqueda automática de derivaciones macroscópicas.
+   Objetivo: teorema "todo patrón log-periódico de rachas contiene una configuración prohibida" o, al menos,
+   un certificado comprobable por patrón.
+3. Rigidez de componentes: probar que intervalos enlazados comparten el orden de árbol hasta profundidad D−1.
+4. Patrones k-invariantes con k ≥ 4: excluir los casos de igualdad (λ_r = λ_{r+1}) y los k ≥ 6 con enlaces de
+   progresión; el único patrón no excluido del barrido (k = 3, P = 0.537) como caso de prueba.
+5. Coloraciones difusas: sigue siendo el obstáculo de fondo.
+6. Cuando llegue el veredicto de erdosproblemaday (correo; recibo Q3VXQ8), anotarlo aquí.

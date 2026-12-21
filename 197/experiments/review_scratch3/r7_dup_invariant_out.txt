@@ -1,0 +1,14 @@
+(A) example a_{ki+r}=ceil(2^i beta_r): (D) for all j, eventual strict monotonicity, length bounds: ok, 57945 indices
+(B) proof inclusions of 6.15 on random k-invariant structures (k=1..9): ok, 169626 (structure,j) cases; Thm 6.3 (ii) literal in 61206 cases with all gaps short
+(C) case analysis of 6.16(b): counterexamples among 32 subsets: 0
+    k=2: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 0 []
+    k=3: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 0 []
+    k=4: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 0 []
+    k=5: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 0 []
+    k=6: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 3 [[2, 5], [1, 4], [0, 3]]
+    k=7: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 0 []
+    k=8: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 16 [[4, 7], [3, 6], [2, 7], [2, 5]]
+    k=9: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 3 [[2, 5, 8], [1, 4, 7], [0, 3, 6]]
+    k=10: periodic M (mod k) without adjacent elements satisfying the 6.15 condition: 60 [[6, 9], [5, 8], [4, 9], [4, 7]]
+    k=6 example lambda = ['5', '3', '7/2', '5', '4', '7/2'] local maxima residues: [0, 3]
+(D) k=2,3: literal Thm 6.3 configurations (D=2, Z=240, m=2) found and verified in all 300 structures; one in every window of k consecutive large j

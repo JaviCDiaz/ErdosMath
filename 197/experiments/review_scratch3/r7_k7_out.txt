@@ -1,0 +1,19 @@
+k= 1: admissible sets of strict local maxima:     0  example: None
+k= 2: admissible sets of strict local maxima:     0  example: None
+k= 3: admissible sets of strict local maxima:     0  example: None
+k= 4: admissible sets of strict local maxima:     0  example: None
+k= 5: admissible sets of strict local maxima:     0  example: None
+k= 6: admissible sets of strict local maxima:     3  example: [0, 3]
+k= 7: admissible sets of strict local maxima:     0  example: None
+k= 8: admissible sets of strict local maxima:    16  example: [0, 3]
+k= 9: admissible sets of strict local maxima:     3  example: [0, 3, 6]
+k=10: admissible sets of strict local maxima:    60  example: [0, 3]
+k=11: admissible sets of strict local maxima:    22  example: [0, 3, 6]
+k=12: admissible sets of strict local maxima:   195  example: [0, 3]
+k=13: admissible sets of strict local maxima:   104  example: [0, 3, 6]
+k=14: admissible sets of strict local maxima:   588  example: [0, 3]
+k=15: admissible sets of strict local maxima:   403  example: [0, 3, 6]
+k=16: admissible sets of strict local maxima:  1696  example: [0, 3]
+k=17: admissible sets of strict local maxima:  1394  example: [0, 3, 6]
+k=18: admissible sets of strict local maxima:  4755  example: [0, 3]
+k=7: 142 generic 7-arc patterns; in each, a literal Thm 6.3 configuration (m=4, D=3, Z=960) in every window of 7 consecutive large j  => by Thm 6.3 none of them is a solution

@@ -2,7 +2,8 @@
 
 **Estado: resultados parciales. El problema #197 sigue abierto; esta nota NO lo resuelve.**
 
-Versión v7 — 2026-12-21. Publicada en https://github.com/JaviCDiaz/ErdosMath (carpeta 197/) (sin revisión
+Versión v8 (borrador local, 2026-12-21; añade 6.C y 6.D, que pasaron una revisión adversarial aparte, §9). La
+versión publicada en https://github.com/JaviCDiaz/ErdosMath (carpeta 197/) es la v7, sin 6.C ni 6.D (sin revisión
 humana; producida con un modelo de IA, véase el README). Las secciones 1–5 pasaron tres rondas de revisión adversarial y la
 sección 6 seis rondas con otro revisor (tres hasta el Corolario 6.6, dos para la subsección 6.B y una para el
 caso B de 6.4 y el Corolario 6.6b, añadidos en la v7); todas terminaron sin objeciones abiertas (§9).
@@ -45,6 +46,23 @@ términos. Esta nota contiene:
    lugar de ventanas. Da dos configuraciones prohibidas más (1–2–3 y 1–2–3–4). En una exploración numérica
    heurística (criterio en el límite macroscópico, sin los márgenes de los teoremas), 3967 de 4000 patrones
    log-periódicos de rachas aleatorios contienen alguna de las tres configuraciones prohibidas.
+
+7. **(Lemas 6.11–6.12, Teorema 6.13, Corolarios 6.14 y 6.17; demostración completa, módulo Sharma)** *Enlaces
+   de progresión*: el orden de dos términos consecutivos se propaga, alternando, a lo largo de cualquier
+   progresión contenida en la clase, de modo que dos intervalos quedan enlazados en cuanto una progresión que
+   empieza en ellos tiene dos términos consecutivos en un mismo intervalo (los enlaces de 6.3 y 6.9 son los
+   órdenes ±1 y ±2). Lo mismo da ventanas de orden n (si y, 2y, …, (n+1)y están en la clase, las rachas de ny
+   y (n+1)y no pueden estar enlazadas) e inversiones de segundo orden (la racha de 2y no puede estar enlazada
+   con una que contenga puntos 4y − t, t en la racha de y). En una exploración numérica **heurística** (límite
+   macroscópico, sin los márgenes de los teoremas, enlaces por muestreo con |s| ≤ 6, n ≤ 6, ventanas de
+   frontera incluidas), 3999 de los 4000 patrones contienen alguna configuración prohibida, y los 4000 si se
+   añaden las inversiones de segundo orden.
+8. **(Corolarios 6.15–6.16; demostración completa, módulo Sharma)** Coloraciones por rachas de longitud → ∞
+   cuyas fronteras se reproducen al duplicar (2a_j − 1 ≤ a_{j+k} ≤ 2a_j): **no hay solución con k ≤ 3; en
+   particular ningún patrón de uno, dos o tres arcos por octava es solución, cualesquiera que sean los
+   cortes** (el caso k = 1 ya se seguía de resultados previos; no hemos comprobado si k = 2, 3 se siguen de los
+   gadgets del borrador de Lopez). Para k = 4, 5, 7 una solución exigiría rachas adyacentes de longitudes casi
+   iguales a escalas arbitrariamente grandes.
 
 El bloqueo se describe en §7.
 
@@ -641,6 +659,270 @@ generados por SAT (unas 51 000 comprobaciones), el Teorema 6.9 a escala reducida
 constantes del enunciado con m = 1, D = 1, Z = 128 (subinstancias insatisfacibles; un solo solver, sin
 certificados).
 
+### 6.C Enlaces de progresión (enlaces derivados)
+
+Los cuatro tipos de enlace de 6.B son casos de un mismo mecanismo: el orden relativo de dos términos
+consecutivos se propaga, alternando, a lo largo de toda progresión contenida en S. Esto permite enlazar dos
+intervalos a través de una progresión de cualquier longitud cuyos términos intermedios sólo tienen que estar
+en S. S, ≺, res, <_I y Bad(I) son como en el resto de la sección 6. (El Lema 6.11 es elemental; no hemos comprobado si los
+gadgets del borrador de Lopez descritos en §1 usan esta misma alternancia.)
+
+**Lema 6.11 (alternancia a lo largo de una progresión).** Sean k_0 < k_1 enteros y (x_k)_{k_0 ≤ k ≤ k_1} una
+progresión aritmética creciente contenida en S. Para j, k ∈ [k_0, k_1 − 1]:
+ si j ≡ k (mód 2), entonces x_j ≺ x_{j+1} ⟺ x_k ≺ x_{k+1};
+ si j ≢ k (mód 2), entonces x_j ≺ x_{j+1} ⟺ x_{k+1} ≺ x_k.
+(El Lema 6.7 es el caso k = j + 2.)
+
+*Demostración.* Basta el caso k = j + 1 (el general se sigue por inducción sobre |k − j|). Por la regla del
+punto medio, x_{j+1} es el primero o el último de {x_j, x_{j+1}, x_{j+2}}. Si x_j ≺ x_{j+1}, es el último:
+x_{j+2} ≺ x_{j+1}. Si x_{j+1} ≺ x_j, es el primero: x_{j+1} ≺ x_{j+2}. ∎
+
+**Definición (enlace de progresión).** Sean D ≥ 1 y Z. Un *enlace de progresión de orden s* (s ∈ ℤ) es una
+cuaterna (U, V, L, s) donde U, V, L son intervalos de S con |U|, |V| ≥ Z, máx U < mín V y |L| ≥ 15·2^D, tal que
+para todo t ∈ U y todo v ∈ V, escribiendo x_k := t + k(v − t) (así x_0 = t, x_1 = v):
+ (P1) x_k ∈ S para todo entero k con mín(0, s) ≤ k ≤ máx(1, s + 1);
+ (P2) x_s ∈ L y x_{s+1} ∈ L.
+Los enlaces de 6.B son los de orden s = 1 (α), −1 (β), 2 (γ) y −2 (δ); el orden s = 0 significa U, V ⊆ L.
+Para t ∈ U, v ∈ V con res(t) ≠ res(v), el *testigo* es g(t,v) := x_κ, donde κ es el índice **par** de
+{s, s+1} si res(t) <_L res(v), y el índice **impar** si res(v) <_L res(t). (Para |s| ≤ 2, s ≠ 0, es la tabla
+de 6.B.)
+
+**Lema 6.12 (enlace de progresión).** Sea (U, V, L, s) un enlace de progresión y t ∈ U, v ∈ V con
+res(t) ≠ res(v) y g(t,v) ∉ Bad(L). Entonces t ≺ v ⟺ res(t) <_L res(v).
+
+*Demostración.* Sea d = v − t > 0 e i el primer nivel en que difieren res(t) y res(v): 2^i divide exactamente
+a d e i < D. Para todo k, x_k ≡ t (mód 2^i); además x_k ≡ t (mód 2^{i+1}) si k es par y x_k ≡ v (mód 2^{i+1})
+si k es impar (porque kd ≡ 0 ó d módulo 2^{i+1} según la paridad de k). Sean e y o los términos de índice par
+e impar de {x_s, x_{s+1}}. Ambos están en L, en el bloque Q_L(r, i) (r el residuo común módulo 2^i), e en el
+hijo "de t" y o en el hijo "de v". Como el orden <_L entre dos residuos que difieren por primera vez en el
+nivel i sólo depende de sus clases módulo 2^{i+1},
+   res(e) <_L res(o) ⟺ res(t) <_L res(v).   (1)
+Por (P1), (x_k) con k entre mín(0,s) y máx(1,s+1) es una progresión creciente contenida en S que contiene los
+pares (x_0, x_1) y (x_s, x_{s+1}). Por el Lema 6.11: si s es par, t ≺ v ⟺ x_s ≺ x_{s+1}, y aquí e = x_s,
+o = x_{s+1}; si s es impar, t ≺ v ⟺ x_{s+1} ≺ x_s, y aquí e = x_{s+1}, o = x_s. En ambos casos
+   t ≺ v ⟺ e ≺ o.   (2)
+Si res(t) <_L res(v): por (1) res(e) <_L res(o), el testigo es e ∉ Bad(L), y 6.2(A) da e ≺ o; por (2), t ≺ v.
+Si res(v) <_L res(t): res(o) <_L res(e), el testigo es o ∉ Bad(L), y 6.2(A) da o ≺ e; por (2), v ≺ t. ∎
+
+**Teorema 6.13 (cadena con enlaces de progresión).** El Teorema 6.9 sigue siendo cierto, con las mismas
+constantes (2^D ≥ 2m, Z ≥ 16·8^D), si en su hipótesis (ii) se admite para cada k < m un enlace de progresión
+(U_k, V_k, L_k, s_k) de orden s_k ∈ ℤ arbitrario (uno de U_k, V_k contenido en J_k y el otro en J_{k+1}).
+
+*Demostración.* Es la de 6.9 con el Lema 6.12 en lugar del 6.8; sólo hay que volver a comprobar que la
+condición "g ∉ Bad(L_k)" es alcanzable al elegir b_{k+1} una vez fijado a_k. Sea t el menor y v el mayor de
+a_k, b_{k+1}. Los residuos α_k = res(a_k) <_{L_k} β_{k+1} = res(b_{k+1}) están fijados de antemano, así que el
+índice κ ∈ {s_k, s_k + 1} del testigo está determinado, y g = (1 − κ)t + κv. Si a_k = t: g es a_k (κ = 0), que
+ya está fuera de B* ⊇ Bad(L_k), o es una función afín de b_{k+1} = v con coeficiente κ ≠ 0. Si a_k = v: g es
+a_k (κ = 1) o una función afín de b_{k+1} = t con coeficiente 1 − κ ≠ 0. En los casos afines la aplicación es
+inyectiva y excluye a lo sumo |Bad(L_k)| ≤ 7(2^D − 1) candidatos, como en 6.9. El resto de la demostración
+(residuos por rangos, recuento de candidatos, cadena p ≺ a_1 ≺ b_2 ≺ ⋯ ≺ q contra q ≺ p) no cambia. ∎
+
+**Corolario 6.14 (ventanas de orden n).** Sea S una clase de una solución con el orden de su lista, m, D, Z
+como en 6.9, Y_0 un intervalo de S con |Y_0| ≥ Z, y X ⊆ S con un representante de cada clase de residuos
+módulo 2^D, máx X < mín Y_0, tal que todo x ∈ X precede a todo u ∈ Y_0. Sean J_1, …, J_m intervalos de S
+disjuntos de longitud ≥ Z, enlazados por enlaces de progresión como en 6.13. Sea n ≥ 1 y, para u ∈ Y_0 y a ∈ X,
+x_k := a + k(u − a). No puede ocurrir que para todo u ∈ Y_0 y todo a ∈ X se tenga x_k ∈ S (2 ≤ k ≤ n + 1) y
+ – si n es impar: x_n ∈ J_1 y x_{n+1} ∈ J_m;
+ – si n es par: x_{n+1} ∈ J_1 y x_n ∈ J_m.
+(El caso n = 1 contiene a 6.10(0) y el caso n = 2 a 6.10(a): aquí se admiten enlaces de progresión.)
+
+*Demostración.* a = x_0 < u = x_1 < ⋯ < x_{n+1} es una progresión en S con x_0 ≺ x_1; por el Lema 6.11,
+x_k ≺ x_{k+1} si y sólo si k es par. Si n es impar, x_{n+1} ≺ x_n y tomamos Π = {(p, q) = (x_n, x_{n+1})};
+si n es par, x_n ≺ x_{n+1} y tomamos Π = {(p, q) = (x_{n+1}, x_n)}. En ambos casos p ∈ J_1, q ∈ J_m y q ≺ p.
+Π cumple (iii) de 6.9: dados los residuos prescritos r_n, r_{n+1} de x_n, x_{n+1}, sea δ = r_{n+1} − r_n; se
+toma a ∈ X con a ≡ r_n − nδ y u ∈ Y_0 con u ≡ a + δ (mód 2^D), de modo que x_n ≡ a + nδ ≡ r_n y
+x_{n+1} ≡ r_{n+1}. Hay al menos ⌊Z/2^D⌋ ≥ 16·4^D tales u, y p es función inyectiva de u para a fijo
+(coeficiente n ó n + 1). El Teorema 6.13 da la contradicción. ∎
+
+*Lectura macroscópica.* En una coloración por rachas largas, si y, 2y, …, (n+1)y están en la misma clase, las
+rachas de ny y de (n+1)y no pueden estar unidas por una cadena de enlaces de progresión.
+
+*Versión de frontera.* Sea además mín X ≥ 2Z + 2, K = máx X, y c un entero. El caso n = 1 con
+Y_0 = [c, c + Z − 1] y K < c (resp. Y_0 = [c − Z, c − 1] y K < c − Z) da el Corolario 6.6b para cadenas de
+enlaces de progresión, con las constantes de 6.9: si X precede a Y_0 en la lista, no puede ocurrir Y_0 ⊆ J_1 y
+[2c − K, 2c − 4] ⊆ J_m (resp. [2c − 2Z − K, 2c − 2Z − 4] ⊆ J_m). (El cálculo es el de 6.6b: para u ∈ Y_0 y
+x ∈ X, 2u − x queda en ese tramo.)
+
+**Complemento 6.13b (familias de inversiones con pares exceptuados).** Si 2^D ≥ 2m + 2, los Teoremas 6.9 y
+6.13 siguen siendo ciertos con (iii) debilitada así: existe un conjunto E de pares de residuos módulo 2^D tal
+que para cada η hay a lo sumo dos ζ con (η, ζ) ∈ E, y la condición de (iii) (al menos 16·4^D pares (p,q) ∈ Π
+con res(p) = η, res(q) = ζ y primeras componentes distintas) sólo se pide para los pares (η, ζ) ∉ E.
+
+*Demostración.* En el argumento de rangos (Paso 1 de 6.3, usado en 6.9), el último residuo ζ = e_M
+(M = 2m − 1) se elige entre los al menos N − M elementos mayores que e_{M−1} en el último orden, sin más
+condición; η = e_0 ya está fijado. Como N − M ≥ 3, puede elegirse ζ con (η, ζ) ∉ E. El resto no cambia. ∎
+
+**Corolario 6.17 (inversiones de segundo orden).** Sea S una clase de una solución con el orden de su lista;
+m ≥ 1, D con 2^D ≥ 2m + 2, Z ≥ 16·8^D. Sean I un intervalo de S; Y_0, T ⊆ I intervalos con |Y_0|, |T| ≥ Z;
+X ⊆ S con un representante de cada clase de residuos módulo 2^D, máx X < mín Y_0, tal que todo x ∈ X precede a
+todo u ∈ Y_0; y J_1, …, J_m intervalos de S disjuntos de longitud ≥ Z, enlazados por enlaces de progresión
+como en 6.13. No puede ocurrir que para todo u ∈ Y_0, a ∈ X y t ∈ T se tenga
+   t < 2u − a,   2u − a ∈ J_m   y   4u − 2a − t ∈ J_1.
+
+*Demostración.* Sean u ∈ Y_0, a ∈ X, t ∈ T, z = 2u − a y μ = 2z − t = 4u − 2a − t. Como a ≺ u y a < u < z es
+una progresión en S, z ≺ u. Si res(u) <_I res(t) y u ∉ Bad(I), el Lema 6.2(A) da u ≺ t, luego z ≺ t; como
+t < z < μ es una progresión en S, z es el primero de los tres: z ≺ μ. Sea Π el conjunto de los pares
+(p, q) = (μ, z) obtenidos de ternas (u, a, t) con res(u) <_I res(t) y u ∉ Bad(I): p ∈ J_1, q ∈ J_m, q ≺ p.
+Sea ρ_0 el mínimo de <_I y E = {(η, ζ) : 2ζ − η = ρ_0}; para cada η hay a lo sumo dos ζ con 2ζ ≡ η + ρ_0
+(mód 2^D). Dado (η, ζ) ∉ E: se toma u ∈ Y_0 ∖ Bad(I) con res(u) = ρ_0 (hay ⌊Z/2^D⌋ > 7(2^D − 1) ≥ |Bad(I)|
+candidatos), a ∈ X con a ≡ 2ρ_0 − ζ, de modo que res(z) = ζ, y t ∈ T con res(t) = 2ζ − η ≠ ρ_0, de modo que
+res(u) <_I res(t) y res(μ) = η. Hay al menos ⌊Z/2^D⌋ ≥ 16·4^D tales t, con μ distintos. Por 6.13b (con 6.13)
+se llega a contradicción. ∎
+
+*Lectura macroscópica.* Si y y 2y están en la clase, la racha de 2y no puede estar unida por una cadena de
+enlaces con ninguna racha que contenga un tramo de puntos 4y − t con t en la racha de y (t = y es el caso C_2
+de 6.14).
+
+**Comprobaciones (no forman parte de la demostración).** (a) `check_prog_lemma.py`
+(`results/prog_lemma_checks.txt`, semillas 1, 2, 3): sobre 19 órdenes sin 3-AP monótonas generados por SAT
+(distintos dentro de cada semilla) para tres conjuntos (un intervalo L de 32 ó 64 elementos más otras rachas;
+precedencias forzadas al azar), el Lema 6.11 se verificó en unas 118 000 parejas de términos consecutivos y el
+Lema 6.12 en unas 104 000 ternas (t, v, s) con |s| ≤ 8 (orden <_L y conjunto Bad(L) calculados a partir del
+propio orden), sin ninguna violación. De esas ternas, unas 20 000 son s = 0 (que es 6.2(A)), 42 000 tienen
+|s| ∈ {1, 2} (que es 6.8) y **41 600 tienen |s| ≥ 3**. El revisor los comprobó además con código propio: sobre
+los órdenes de 40 conjuntos pequeños, enumerados exhaustivamente en 10 de ellos y muestreados en los otros 30
+(unos 6 millones de comprobaciones de cada lema, en una forma más fuerte de 6.12, sin cota para las
+excepciones), y por SAT con codificación propia (unas 940 000 comprobaciones de 6.12, D ≤ 3, |s| ≤ 10), sin
+violaciones. `check_second_order.py` (`results/second_order_checks.txt`): el paso puntual de 6.17 (z ≺ μ) en
+12 459 casos sobre 3 órdenes, sin violaciones; esos 3 órdenes son los que no fuerzan ninguna precedencia (las
+pruebas con una ventana forzada no admiten orden, porque los conjuntos de prueba son ellos mismos
+configuraciones prohibidas a escala reducida), de modo que sólo intervienen parejas a ≺ u que aparecen por
+azar. El revisor comprobó el mismo paso por enumeración exhaustiva de los 229 566 órdenes de 30 conjuntos
+pequeños (unos 690 000 casos, también con t > z), sin violaciones, y construyó instancias a escala reducida de
+6.17 (`review_scratch3/r8_second_order_sat.py`): a las dos escalas mayores probadas la instancia completa no
+admite orden y los controles (sin ventana, sin la parte media de I, con J_1 desplazado) sí; a la menor todo
+admite orden. Es sólo un indicio, muy por debajo de las constantes del corolario.
+(b) `prog_link_test.py` (`results/prog_link_checks.txt`), a escala reducida: S = {1,2,3,4} ∪ [100,139] ∪
+[196,237] ∪ [253,262] ∪ [310,388], con 1,…,4 anteriores a Y = [100,103] (ventana de [100,139] a [196,237]);
+los dos primeros intervalos no tienen ningún enlace de orden |s| ≤ 2 entre sí, pero las parejas de
+[136,139] × [196,199] (y otras 9 cercanas) tienen un enlace de orden 3 (x_2 ∈ [253,262]; x_3, x_4 ∈ [310,388]). No hay orden sin
+3-AP; sí lo hay si se quita [253,262] o si no se fuerza la ventana. **Advertencia:** el control en el que
+[310,388] se recorta a [310,325] (de modo que x_4 ∉ S y no hay enlace de orden 3) tampoco admite orden, así
+que a esta escala actúa algún mecanismo que el Lema 6.12 no recoge, y esta comprobación no aísla el enlace de
+orden 3; un subconjunto mínimo sin orden (`cutl_core.py`, `results/cutl_core.txt`; 82 elementos) usa
+elementos de los cuatro intervalos, y según el revisor ese control pasa a admitir orden si se quita [253,262],
+o [310,325], o la parte de [196,237] por encima de 206, o [104,139], o la ventana. No lo hemos identificado. A
+esta escala (intervalos de 10 a 80 elementos) la rigidez de Sharma permite hasta 7 excepciones por bloque, así
+que estas instancias pequeñas no tienen por qué reproducir el mecanismo asintótico de los teoremas. El revisor construyó otra
+instancia a escala reducida, para el Corolario 6.14 con n = 3 y m = 2 (`review_scratch3/r7_window3.py`), en la
+que la instancia completa no admite orden y los tres controles (sin ventana, sin x_2, con J_2 desplazado) sí;
+es sólo un indicio, porque las constantes del teorema son mucho mayores.
+
+**Exploración numérica con enlaces de progresión (heurística; no es una demostración).** `config_scan3.py`
+repite la exploración de 6.B en el límite macroscópico (rachas como intervalos reales, sin los márgenes Z de
+los teoremas) con: enlaces de progresión de orden |s| ≤ 6 (por muestreo en una rejilla 11 × 11 de puntos
+interiores, margen relativo 0.2 %; más el criterio exacto para |s| = 1), las ventanas de orden n ≤ 6 del
+Corolario 6.14 (C_n: y, 2y, …, (n+1)y interiores a la clase con las rachas de ny y (n+1)y en la misma
+componente; rejilla de 3000 valores de y), las ventanas de frontera (B) y, opcionalmente, las inversiones de
+segundo orden de 6.17 (S2, con 25 valores de t por racha). Sobre la misma muestra de 4000 patrones
+(`results/config_scan3_random.txt`): sin S2, 3999 contienen alguna configuración prohibida y 1 ninguna (k = 3,
+periodo 0.537 octavas, anchuras 0.1355, 0.1951, 0.2060: sus componentes de enlace son ternas de rachas
+consecutivas de la misma clase, y duplicar desplaza 5 ó 6 rachas, 6 cuando conserva la clase); con S2, **los
+4000 contienen alguna**. Para el patrón que queda sin S2, `pattern_sat.py` con n = 700 y los elementos ≤ 12
+forzados antes que los ≥ 60 (`results/pattern_sat_survivor.txt`) no encuentra orden para ninguna de las dos
+clases; el revisor observó que a n = 500 una de las clases sigue sin orden con otras precedencias forzadas
+(≤ 12 antes que ≥ 400; ≤ 5 antes que ≥ 250) y sí lo admite con un solo elemento forzado o sin forzar nada, de
+modo que el resultado depende de la precedencia impuesta y, a esa escala, no distingue mecanismos. De los 33
+patrones no excluidos en 6.B (`results/config_scan3_none33.txt`): con |s| ≤ 1 y sólo C_1 quedan 12 (la
+diferencia con 6.B se debe al margen interior, 0.2 % en vez de 3 %, y a la rejilla más fina de y, 3000 valores
+en vez de 400; el revisor midió 33, 30, 14 y 12 para las cuatro combinaciones); con |s| ≤ 2, n ≤ 3 quedan 5;
+con |s| ≤ 6, n ≤ 6 quedan 3; añadiendo las ventanas de frontera, 10, 3 y 1 respectivamente; y añadiendo S2,
+ninguno.
+
+### 6.D Estructuras de rachas invariantes por duplicación
+
+Aplicación de 6.3 y 6.6b (no usa 6.B ni 6.C) a las coloraciones cuyas fronteras se reproducen al duplicar,
+entre ellas todos los patrones log-periódicos de k arcos por octava (cuya coloración tiene periodo una octava
+si k es par y dos octavas si k es impar).
+
+**Marco.** Sea (A,B) una partición de ℕ cuyas rachas (intervalos maximales monocromáticos) son R_1 < R_2 < ⋯,
+con a_j = mín R_j y ℓ_j = |R_j| = a_{j+1} − a_j. Decimos que la estructura es *k-invariante por duplicación*
+(k ≥ 1) si ℓ_j → ∞ y existe j_0 con
+   2a_j − 1 ≤ a_{j+k} ≤ 2a_j   para todo j ≥ j_0.   (D)
+Entonces 2ℓ_j − 1 ≤ ℓ_{j+k} ≤ 2ℓ_j + 1 para j ≥ j_0. (La hipótesis ℓ_j → ∞ no se sigue de (D): con k = 2,
+a = 4, 5, 8, 9, 16, 17, … tiene ℓ_{2i} = 1 siempre.) Ejemplo: las fronteras ⌈2^i β_r⌉ (0 ≤ r < k, i ≥ i_0) con
+1 ≤ β_0 < β_1 < ⋯ < β_{k−1} < 2β_0, numeradas en orden creciente (son estrictamente crecientes para i ≥ i_0
+adecuado; lo que ocurra por debajo no importa), porque ⌈2x⌉ ∈ {2⌈x⌉ − 1, 2⌈x⌉}; es el patrón de k arcos por octava con
+cortes log₂ β_r, y ℓ_{ki+r} = 2^i λ_r + O(1) con λ_r = β_{r+1} − β_r (β_k := 2β_0). Las rachas geométricas con
+ρ^k = 2 son un caso particular. Si k es par, duplicar conserva la clase; si k es impar, la cambia.
+
+**Corolario 6.15 (condición necesaria).** Sea (A,B) una solución con estructura k-invariante por duplicación.
+Sean h = 2⌊k/2⌋, m = h/2 + 1, D con 2^D ≥ 2m y Z = 15·4^D. Entonces k ≥ 2 y, para todo j suficientemente
+grande, existe un impar i ∈ {1, 3, …, h − 1} tal que
+   ℓ_{j+i} > máx(ℓ_{j+i−1}, ℓ_{j+i+1}) − 3Z.
+(Es decir: entre R_j y R_{j+h}, alguna de las rachas intermedias de la otra clase es, salvo 3Z, al menos tan
+larga como sus dos vecinas.)
+
+*Demostración.* Para cada clase c fijamos X_c ⊆ c con un representante de cada residuo módulo 2^D y
+mín X_c ≥ 2Z + 2 (existe porque ℓ_j → ∞), y sea K ≥ máx X_c para ambas clases (en 6.6b K es máx X; usar una
+cota superior es inocuo, porque [2a − máx X, 2a − 4] ⊆ [2a − K, 2a − 4] y se pide a > K + Z). Sea j ≥ j_0 + 1 tan grande que
+ℓ_i ≥ 2K + Z para todo i ≥ j − 1, a_j > K + Z, y todo elemento de X_c precede en la lista de c a todo elemento
+de c mayor o igual que a_j − Z (la lista es de tipo ω). Sea S la clase de R_j, X = X_S, e I^κ := R_{j+2(κ−1)}
+para κ = 1, …, m: son intervalos de S de longitud ≥ Z, con I^m = R_{j+h}; el hueco entre I^κ e I^{κ+1} es
+R_{j+2κ−1}.
+ *k par (h = k).* Sea Y = [a_j + K, a_j + K + Z − 1] ⊆ R_j. Para y ∈ Y, x ∈ X:
+ 2y − x ≥ 2a_j + 2K − K ≥ a_{j+k}, y 2y − x ≤ 2(a_j + K + Z − 1) − (2Z + 2) = 2a_j + 2K − 4 ≤ a_{j+k} + 2K − 3
+ ≤ a_{j+k+1} − 1 (por (D) y ℓ_{j+k} ≥ 2K). Luego 2y − x ∈ R_{j+k} = I^m; además máx X ≤ K < mín Y y X precede
+ a Y: se cumple (iii) de 6.3.
+ *k impar (h = k − 1).* Es la situación (inf) de 6.6b con a = a_j: [a, a + Z − 1] ⊆ R_j = I¹, y
+ [2a − K, 2a − 4] ⊆ R_{j+k−1} = I^m, porque 2a − 4 ≤ a_{j+k} − 1 por (D), y a_{j+k−1} = a_{j+k} − ℓ_{j+k−1}
+ ≤ 2a − K.
+En ambos casos se cumplen (i) y (iii) de 6.3 (resp. las hipótesis de 6.6b), así que (ii) no puede cumplirse.
+Si k = 1, m = 1 y (ii) es vacía: contradicción; luego k ≥ 2. Si k ≥ 2, por la Observación que sigue al
+Teorema 6.3 existe κ < m con ℓ_{j+2κ−1} > máx(ℓ_{j+2κ−2}, ℓ_{j+2κ}) − 3Z; i = 2κ − 1. ∎
+
+**Corolario 6.16.** (a) Ninguna partición con estructura k-invariante por duplicación con k ≤ 3 es solución de
+#197. En particular, no es solución ningún patrón de uno, dos o tres arcos por octava
+(a_{ki+r} = ⌈2^i β_r⌉, k ≤ 3), cualesquiera que sean los cortes.
+(b) Si una partición con estructura k-invariante con k ∈ {4, 5} es solución, entonces (con Z = 960) para todo
+j suficientemente grande hay un i ∈ {j+1, …, j+4} con |ℓ_i − ℓ_{i+1}| < 3Z.
+(c) Si una partición con estructura 7-invariante es solución, entonces (con Z = 960) hay infinitos i con
+|ℓ_i − ℓ_{i+1}| < 3Z.
+En particular, un patrón de 4, 5 ó 7 arcos por octava sólo puede ser solución si λ_r = λ_{r+1} para algún
+r ∈ {0, …, k−1} (con λ_k := 2λ_0).
+
+*Demostración.* Sea M el conjunto de los i con ℓ_i > máx(ℓ_{i−1}, ℓ_{i+1}) − 3Z; si i, i+1 ∈ M entonces
+|ℓ_i − ℓ_{i+1}| < 3Z.
+(a) k = 1 está excluido por 6.15. Para k ∈ {2, 3}, h = 2 y 6.15 (con D = 2, Z = 240) da j + 1 ∈ M para todo j
+grande, es decir, todo i grande está en M y |ℓ_i − ℓ_{i+1}| < 3Z para todo i grande. Entonces
+ℓ_{j+k} < ℓ_j + 3kZ, mientras que ℓ_{j+k} ≥ 2ℓ_j − 1: ℓ_j < 3kZ + 1 para todo j grande, contra ℓ_j → ∞.
+(b) h = 4, m = 3, D = 3, Z = 960, y 6.15 da, para todo j grande: j+1 ∈ M ó j+3 ∈ M. Fijado j: si j+1 ∈ M y
+j+2 ∈ M, vale i = j+1. Si j+1 ∈ M y j+2 ∉ M, entonces j+4 ∈ M (condición en j+1); si j+3 ∈ M vale i = j+3, y
+si no, j+5 ∈ M (condición en j+2) y vale i = j+4. Si j+1 ∉ M, entonces j+3 ∈ M, y j+2 ∈ M ó j+4 ∈ M
+(condición en j+1): vale i = j+2 ó i = j+3.
+(c) k = 7: h = 6, m = 4, D = 3, Z = 960, y 6.15 da, para todo j grande: M corta a {j+1, j+3, j+5}. Supongamos
+que |ℓ_i − ℓ_{i+1}| ≥ 3Z para todo i ≥ i_0. Entonces, para i > i_0, i ∈ M si y sólo si ℓ_i > ℓ_{i−1} y
+ℓ_i > ℓ_{i+1}; y el signo de ℓ_{i+7} − ℓ_{i+8} es el de ℓ_i − ℓ_{i+1}, porque
+ℓ_{i+7} − ℓ_{i+8} ≥ 2(ℓ_i − ℓ_{i+1}) − 2 y ℓ_{i+7} − ℓ_{i+8} ≤ 2(ℓ_i − ℓ_{i+1}) + 2. Luego M es, a partir de
+un punto, periódico módulo 7 y sin dos elementos consecutivos: su imagen M̄ ⊆ ℤ/7 no tiene dos residuos
+cíclicamente adyacentes y corta a todos los trasladados j + {1, 3, 5}. Eso es imposible: un subconjunto de ℤ/7
+sin adyacentes tiene a lo sumo 3 elementos; si tiene 3 es c + {0, 2, 4}, que no corta a c + {1, 3, 5}; y si
+tiene a lo sumo 2, como cada residuo está en exactamente 3 de los 7 trasladados, corta a lo sumo a 6.
+Para un patrón, ℓ_{kq+r} = 2^q λ_r + O(1), de modo que
+|ℓ_i − ℓ_{i+1}| < 3Z para índices i arbitrariamente grandes de una misma clase módulo k (alguna se repite
+infinitas veces) obliga a λ_r = λ_{r+1} para ese r, con la convención λ_k = 2λ_0. ∎
+
+*Alcance y relación con trabajos previos (según §1; no verificado).* El caso k = 1 no es nuevo: cada racha
+contiene un intervalo [P, 2P − 2] y basta el Corolario I de Lopez, como se dijo en 6.4. Para rachas
+geométricas (ρ^k = 2) el resultado está en 6.4, y el caso k = 3 con arcos iguales corresponde al Teorema 7.2
+de Lopez. Para k = 2, las estructuras que además cumplen las hipótesis de 6.6 (en particular
+r_{j+1} − r_j → ∞) ya estaban excluidas allí; 6.16 no necesita esa hipótesis (por ejemplo, a = 23, 33, 45, 66,
+89, … con a_{j+2} = 2a_j − 1 para j par y 2a_j para j impar tiene ℓ = 10, 12, 21, 23, 43, 45, …, con
+ℓ_{2i+1} − ℓ_{2i} = 2 siempre). El resultado "Run colourings" del borrador de Lopez excluye las coloraciones
+por rachas en las que cada racha tiene razón ≥ ρ > √3; con dos o más rachas por octava alguna tiene razón
+≤ √2, así que 6.16 no se sigue de ese enunciado, y su barrido de patrones de ocho arcos es un muestreo
+computacional. **No hemos comprobado si los casos k = 2, 3 se siguen de sus Gadgets P y F o de su "Gadget P
+with a hole"**, que según §1 aplica a patrones log-periódicos.
+Si la condición de 6.15 se cumple con |ℓ_i − ℓ_{i+1}| ≥ 3Z para todo i grande, el argumento de 6.16(c), que
+vale para cualquier k, da un conjunto de residuos módulo k, sin dos cíclicamente adyacentes, que corta a todos
+los trasladados de {1, 3, …, h − 1}. `dup_invariant_M.py` (`results/dup_invariant_M.txt`) comprueba que tal
+conjunto no existe para k ∈ {2, 3, 4, 5, 7} y que sí existe para k = 6 y para 8 ≤ k ≤ 18. Para k = 6 hay
+patrones que cumplen la condición de 6.15 con desigualdades estrictas, por ejemplo λ = (1.5, 1, 1.2, 1.6, 1.1,
+1.3), cuyos máximos locales de longitud están en las rachas ≡ 0 y 3 módulo 6; 6.15 por sí solo no los
+excluye, y ahí hacen falta los enlaces de 6.B y 6.C. `pattern_sat.py` con n = 640 (elementos ≤ 12 antes que los ≥ 60) no encuentra orden
+para alguna de las dos clases en los nueve patrones de uno, dos y tres arcos por octava probados
+(`results/octave_patterns.txt`): coherente con 6.16, pero a esa escala no lo comprueba.
+
 ## 7. Bloqueo y preguntas abiertas
 
 - **Bloqueo.** Todas las obstrucciones finitas halladas aquí (retardo acotado; claves comunes de tipo
@@ -685,6 +967,13 @@ Carpeta `experiments/` (salidas en `experiments/results/`):
 | `m23_test.py`, `m234_test.py` | controles del Corolario 6.10 | `config_checks.txt` (con las órdenes) |
 | `gen_patterns.py` | genera la muestra de patrones (semilla 2026) | `random_patterns.txt` |
 | `config_scan.py`, `none_robust.py` | exploración macroscópica de patrones (6.B); leen la muestra por la entrada estándar | `config_scan_random.txt`, `none_robust.txt` |
+| `check_prog_lemma.py seed` (semillas 1, 2, 3) | comprobación directa de los Lemas 6.11 y 6.12 | `prog_lemma_checks.txt` |
+| `check_second_order.py 1` | paso puntual del Corolario 6.17 | `second_order_checks.txt` |
+| `cutl_core.py` | subconjunto mínimo sin orden del control "cutL" | `cutl_core.txt` |
+| `dup_invariant_M.py` | hecho combinatorio de 6.16 para k ≤ 18 | `dup_invariant_M.txt` |
+| `prog_link_test.py 1 4 variante` | control a escala reducida de 6.13 (con la advertencia de 6.C) | `prog_link_checks.txt` |
+| `config_scan3.py SMAX NMAX [noB] [S2]` | exploración macroscópica con enlaces de progresión (6.C) | `config_scan3_random.txt`, `config_scan3_none33.txt` (con las órdenes) |
+| `pattern_sat.py n 12 60 anchuras` | patrones de uno a tres arcos por octava (6.D); patrón no excluido de 6.C | `octave_patterns.txt`, `pattern_sat_survivor.txt` (con las órdenes) |
 
 La carpeta `experiments/review_scratch/` contiene los programas independientes escritos por el revisor
 (codificación propia, comprobador sin SAT, barridos), que reprodujeron los valores de c ≤ 5/2 y los 20
@@ -745,3 +1034,15 @@ lejana produce una ventana" omitía las hipótesis (añadidas); la comparación 
 para ρ ≥ 2 el resultado ya se sigue del Corolario I de Lopez (añadido); estado de revisión en la cabecera.
 Ronda de confirmación: una corrección más (el intervalo que contiene cada racha para ρ ≥ 2 es [P, 2P − 2]);
 sin objeciones abiertas.
+
+Versión v8, subsecciones 6.C y 6.D (un tercer revisor adversarial automático, sin acceso a la valoración del
+autor). Ronda 1: ningún error en las demostraciones de 6.11–6.16; 13 objeciones al texto, todas atendidas. Las
+principales: la frase "para k ≥ 6 la condición de 6.15 puede cumplirse con desigualdades estrictas" era falsa
+para k = 7 (ahora 6.16(c) y `dup_invariant_M.py`); dos de los nueve patrones "de una octava" probados por SAT
+no tenían periodo exacto (repetidos con anchuras exactas); el resumen omitía la hipótesis ℓ_j → ∞ y no decía
+que k = 1 es conocido ni que no se ha comprobado si k = 2, 3 se siguen de los gadgets de Lopez; los recuentos
+de `check_prog_lemma.py` contaban órdenes repetidos (ahora se deduplican y se separan por |s|); varias
+precisiones en la versión de frontera de 6.14, el Marco de 6.D y la exploración numérica. Ronda 2: confirmadas
+las correcciones; el Complemento 6.13b y el Corolario 6.17 (añadidos tras la ronda 1) sin errores; cuatro
+objeciones menores de redacción, atendidas (descripción de las comprobaciones del revisor y de
+`check_second_order.py`, "equivale" por "da", "no tienen por qué reproducir").

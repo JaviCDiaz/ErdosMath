@@ -1,0 +1,24 @@
+w=16 c=96: {'Y0': (96, 111, 16), 'M2': (190, 221, 32), 'J1': (284, 331, 48), 'J2': (378, 441, 64)}
+   point-wise links J1-J2: {-1: 1, 1: 81}
+   full: |S|=162 orderable=False (4.2s)
+   no forcing: |S|=162 orderable=True (2.1s)
+   M2 removed: |S|=130 orderable=True (0.5s)
+   J2 moved up: |S|=162 orderable=True (0.7s)
+   J1,J2 merged into one run (m=1): |S|=208 orderable=False (4.5s)
+   J1,J2 merged, M2 removed: |S|=176 orderable=True (0.6s)
+w=16 c=84: {'Y0': (84, 99, 16), 'M2': (166, 197, 32), 'J1': (248, 295, 48), 'J2': (330, 393, 64)}
+   point-wise links J1-J2: {-1: 49, 1: 225}
+   full: |S|=162 orderable=False (2.9s)
+   no forcing: |S|=162 orderable=True (2.4s)
+   M2 removed: |S|=130 orderable=True (0.8s)
+   J2 moved up: |S|=162 orderable=True (0.7s)
+   J1,J2 merged into one run (m=1): |S|=196 orderable=False (3.4s)
+   J1,J2 merged, M2 removed: |S|=164 orderable=True (0.6s)
+w=24 c=140: {'Y0': (140, 163, 24), 'M2': (278, 325, 48), 'J1': (416, 487, 72), 'J2': (554, 649, 96)}
+   point-wise links J1-J2: {-1: 9, 1: 225}
+   full: |S|=242 orderable=False (18.5s)
+   no forcing: |S|=242 orderable=True (7.6s)
+   M2 removed: |S|=194 orderable=True (1.9s)
+   J2 moved up: |S|=242 orderable=True (1.3s)
+   J1,J2 merged into one run (m=1): |S|=308 orderable=False (31.5s)
+   J1,J2 merged, M2 removed: |S|=260 orderable=True (2.7s)

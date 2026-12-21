@@ -30,17 +30,30 @@ which can be listed (as a sequence of order type ω) with no monotone 3-term ari
 3. **Generalised chain theorem (Theorem 6.9) and Corollary 6.10 — (b).** Links through 4-term progressions
    and arbitrary "inversion families"; three forbidden configurations for run colourings (y–2y, y–2y–3y,
    y–2y–3y–4y with the relevant runs linked).
-4. **Compactness characterisation (Theorem 2.4) — rigorous, elementary.** A solution exists iff for some lag
+4. **Progression links (Lemmas 6.11–6.12, Theorem 6.13, Corollaries 6.14, 6.17) — (b).** The relative order
+   of two consecutive terms alternates along every arithmetic progression contained in a class. Hence two
+   intervals are linked as soon as a progression starting in them has two consecutive terms inside one
+   interval (the links of Theorems 6.3 and 6.9 are the orders ±1 and ±2). The same idea gives windows of order
+   n (if y, 2y, …, (n+1)y lie in the class, the runs of ny and (n+1)y cannot be linked) and second-order
+   inversions (the run of 2y cannot be linked to a run containing points 4y − t, t in the run of y).
+5. **Doubling-invariant run structures (Corollaries 6.15–6.16) — (b).** For colourings by runs of length → ∞
+   whose boundaries satisfy 2a_j − 1 ≤ a_{j+k} ≤ 2a_j: no solution with k ≤ 3; in particular **no pattern with
+   one, two or three arcs per octave is a solution, whatever the cut points**. (k = 1 already follows from
+   earlier results; we have not checked whether k = 2, 3 follow from the gadgets in Lopez's draft.) For
+   k = 4, 5, 7 a solution would need adjacent runs of almost equal length at arbitrarily large scales.
+6. **Compactness characterisation (Theorem 2.4) — rigorous, elementary.** A solution exists iff for some lag
    function f all finite systems M_f(n) are satisfiable.
-5. **Bounded-lag thresholds — (d).** With free colourings and "u before v whenever v > c·u", the largest
+7. **Bounded-lag thresholds — (d).** With free colourings and "u before v whenever v > c·u", the largest
    satisfiable n is 8, 9, 17, 17, 34, 51, 84, 134, 207 for c = 1, 9/8, 5/4, 4/3, 3/2, 5/3, 2, 5/2, 3. Satisfiable
    cases have verified witnesses; unsatisfiable cases rest on exhaustive search (c ≤ 3/2) or solver agreement
    (no DRAT/LRAT certificates). Non-existence of solutions with lag ratio ≤ 3 is not new (Lopez, Theorem B);
    the threshold values are, as far as we know.
-6. **Orders of "stage + bit reversal" type — (d).** Data showing that, used as a common key for both classes,
+8. **Orders of "stage + bit reversal" type — (d).** Data showing that, used as a common key for both classes,
    they stop admitting a 2-colouring early (tables in the note). No general statement is claimed.
-7. **Heuristic exploration — (d).** Of 4000 random log-periodic run patterns, 3967 contain one of the three
-   forbidden configurations in the macroscopic limit; the 33 others are borderline.
+9. **Heuristic exploration — (d).** In the macroscopic limit (runs as real intervals, without the margins of
+   the theorems, links found by sampling), of 4000 random log-periodic run patterns 3967 contain one of the
+   three configurations of item 3, 3999 contain a configuration of items 3–4 without second-order inversions,
+   and all 4000 with them. This is evidence, not a proof that such patterns are excluded.
 
 What is **not** proved: that no run colouring is a solution (thin "boundary" families remain), and nothing at
 all about diffuse colourings without long runs, which remain the core obstacle.
@@ -57,7 +70,7 @@ exactly what is taken from where. In particular: lag ratio ≤ 3 (Lopez), common
 
 * The mathematics, code and write-up were produced by an AI model (Claude Fable 5.2, Anthropic, running in
   Claude Code) in sessions directed by JaviDev (GitHub: JaviCDiaz) on 2026-12-21.
-* Review: two independent AI reviewer agents (same model family) refereed the note adversarially over several
+* Review: three independent AI reviewer agents (same model family) refereed the note adversarially over several
   rounds, re-derived the proofs, checked Sharma's statement in the original paper, re-ran the experiments with
   their own encodings and non-SAT checkers (`experiments/review_scratch*/`), and found and forced the
   correction of several errors in earlier drafts (listed in section 9 of the note). The final rounds ended

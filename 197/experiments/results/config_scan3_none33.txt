@@ -1,0 +1,48 @@
+$ python config_scan3.py 1 1 noB < results/none33.txt
+SMAX=1 NMAX=1 B=False S2=False patterns: 33 {'C1': 21, 'excluded': 21, 'none': 12}
+  not excluded: k=3 P=1.000 widths=0.1236,0.0797,0.7965
+  not excluded: k=3 P=1.000 widths=0.7199,0.2196,0.0600
+  not excluded: k=3 P=0.552 widths=0.1675,0.2454,0.1392
+  not excluded: k=3 P=0.538 widths=0.2194,0.0728,0.2454
+  not excluded: k=5 P=0.588 widths=0.0906,0.1898,0.0620,0.1639,0.0815
+  not excluded: k=3 P=0.552 widths=0.1295,0.1719,0.2508
+  not excluded: k=5 P=0.450 widths=0.0515,0.0902,0.0560,0.0756,0.1770
+  not excluded: k=3 P=0.537 widths=0.1355,0.1951,0.2060
+  not excluded: k=3 P=0.568 widths=0.1514,0.2406,0.1756
+  not excluded: k=5 P=0.433 widths=0.0623,0.0579,0.1457,0.0592,0.1082
+  not excluded: k=3 P=0.540 widths=0.2331,0.1219,0.1848
+  not excluded: k=5 P=0.582 widths=0.0879,0.1253,0.1384,0.1672,0.0633
+$ python config_scan3.py 1 1 < results/none33.txt
+SMAX=1 NMAX=1 B=True S2=False patterns: 33 {'B': 23, 'C1': 21, 'excluded': 23, 'none': 10}
+  not excluded: k=3 P=0.552 widths=0.1675,0.2454,0.1392
+  not excluded: k=3 P=0.538 widths=0.2194,0.0728,0.2454
+  not excluded: k=5 P=0.588 widths=0.0906,0.1898,0.0620,0.1639,0.0815
+  not excluded: k=3 P=0.552 widths=0.1295,0.1719,0.2508
+  not excluded: k=5 P=0.450 widths=0.0515,0.0902,0.0560,0.0756,0.1770
+  not excluded: k=3 P=0.537 widths=0.1355,0.1951,0.2060
+  not excluded: k=3 P=0.568 widths=0.1514,0.2406,0.1756
+  not excluded: k=5 P=0.433 widths=0.0623,0.0579,0.1457,0.0592,0.1082
+  not excluded: k=3 P=0.540 widths=0.2331,0.1219,0.1848
+  not excluded: k=5 P=0.582 widths=0.0879,0.1253,0.1384,0.1672,0.0633
+$ python config_scan3.py 2 3 noB < results/none33.txt
+SMAX=2 NMAX=3 B=False S2=False patterns: 33 {'C1': 25, 'C2': 17, 'C3': 4, 'excluded': 28, 'none': 5}
+  not excluded: k=3 P=1.000 widths=0.1236,0.0797,0.7965
+  not excluded: k=3 P=1.000 widths=0.7199,0.2196,0.0600
+  not excluded: k=5 P=0.450 widths=0.0515,0.0902,0.0560,0.0756,0.1770
+  not excluded: k=3 P=0.537 widths=0.1355,0.1951,0.2060
+  not excluded: k=5 P=0.433 widths=0.0623,0.0579,0.1457,0.0592,0.1082
+$ python config_scan3.py 2 3 < results/none33.txt
+SMAX=2 NMAX=3 B=True S2=False patterns: 33 {'B': 27, 'C1': 25, 'C2': 17, 'C3': 4, 'excluded': 30, 'none': 3}
+  not excluded: k=5 P=0.450 widths=0.0515,0.0902,0.0560,0.0756,0.1770
+  not excluded: k=3 P=0.537 widths=0.1355,0.1951,0.2060
+  not excluded: k=5 P=0.433 widths=0.0623,0.0579,0.1457,0.0592,0.1082
+$ python config_scan3.py 6 6 noB < results/none33.txt
+SMAX=6 NMAX=6 B=False S2=False patterns: 33 {'C1': 30, 'C2': 20, 'C3': 5, 'C4': 2, 'excluded': 30, 'none': 3}
+  not excluded: k=3 P=1.000 widths=0.1236,0.0797,0.7965
+  not excluded: k=3 P=1.000 widths=0.7199,0.2196,0.0600
+  not excluded: k=3 P=0.537 widths=0.1355,0.1951,0.2060
+$ python config_scan3.py 6 6 < results/none33.txt
+SMAX=6 NMAX=6 B=True S2=False patterns: 33 {'B': 32, 'C1': 30, 'C2': 20, 'C3': 5, 'C4': 2, 'excluded': 32, 'none': 1}
+  not excluded: k=3 P=0.537 widths=0.1355,0.1951,0.2060
+$ python config_scan3.py 6 6 S2 < results/none33.txt
+SMAX=6 NMAX=6 B=True S2=True patterns: 33 {'B': 32, 'C1': 30, 'C2': 20, 'C3': 5, 'C4': 2, 'S2': 30, 'excluded': 33}

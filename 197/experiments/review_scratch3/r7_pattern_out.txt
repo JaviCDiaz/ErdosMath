@@ -1,0 +1,25 @@
+n=700 E=12 F=60 widths=[0.1355, 0.1951, 0.206] sum=0.5366
+  run starts: [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 20, 22, 25, 29, 32, 36, 42, 46, 52, 60, 66, 76, 87, 96, 110, 126, 139, 159, 183, 201, 230, 265, 291, 334, 385, 423, 484, 558, 613]
+  class 0: |S|=382 orderable=False 2.4s
+  class 1: |S|=318 orderable=False 0.9s
+n=640 E=12 F=60 widths=[0.1236, 0.0797, 0.7965] sum=0.9998
+  run starts: [1, 2, 4, 8, 9, 10, 16, 18, 19, 32, 35, 37, 64, 70, 74, 128, 140, 148, 256, 279, 295, 512, 558, 589]
+  class 0: |S|=362 orderable=False 1.9s
+  class 1: |S|=278 orderable=False 1.5s
+n=640 E=12 F=60 widths=[0.1236, 0.0797, 0.7967] sum=1.0000
+  run starts: [1, 2, 4, 8, 9, 10, 16, 18, 19, 32, 35, 37, 64, 70, 74, 128, 140, 148, 256, 279, 295, 512, 558, 590]
+  class 0: |S|=363 orderable=False 2.7s
+  class 1: |S|=277 orderable=False 1.4s
+n=640 E=12 F=60 widths=[0.7199, 0.2196, 0.0605] sum=1.0000
+  run starts: [1, 2, 4, 7, 14, 27, 31, 32, 53, 62, 64, 106, 123, 128, 211, 246, 256, 422, 491, 512]
+  class 0: |S|=296 orderable=False 3.3s
+  class 1: |S|=344 orderable=False 1.0s
+c found falsified original clause
+n=640 E=12 F=60 widths=[0.62, 0.38] sum=1.0000
+  run starts: [1, 7, 8, 13, 16, 25, 32, 50, 64, 99, 128, 197, 256, 394, 512]
+  class 0: |S|=409 orderable=False 0.5s
+  class 1: |S|=231 orderable=True 4.3s
+n=640 E=12 F=60 widths=[0.85, 0.15] sum=1.0000
+  run starts: [1, 15, 16, 29, 32, 58, 64, 116, 128, 231, 256, 462, 512]
+  class 0: |S|=543 orderable=False 0.6s
+  class 1: |S|=97 orderable=True 0.1s

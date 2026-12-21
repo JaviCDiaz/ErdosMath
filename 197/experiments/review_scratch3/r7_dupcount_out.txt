@@ -1,0 +1,4 @@
+set L=(200,263): deterministic order; 6.11-type checks 2767; 6.12 checks 7851 (valid early-child choices: 1)
+set L=(90,121): deterministic order; 6.11-type checks 827; 6.12 checks 1275 (valid early-child choices: 1)
+set L=(100,163): deterministic order; 6.11-type checks 2241; 6.12 checks 8076 (valid early-child choices: 1)
+per seed (trial 0 of the three sets): 5835 17202

@@ -1,0 +1,5 @@
+$ python config_scan3.py 6 6 < results/random_patterns.txt
+SMAX=6 NMAX=6 B=True S2=False patterns: 4000 {'B': 3991, 'C1': 3989, 'C2': 3914, 'C3': 3438, 'C4': 2851, 'C5': 2182, 'C6': 1652, 'excluded': 3999, 'none': 1}
+  not excluded: k=3 P=0.537 widths=0.1355,0.1951,0.2060
+$ python config_scan3.py 6 6 S2 < results/random_patterns.txt
+SMAX=6 NMAX=6 B=True S2=True patterns: 4000 {'B': 3991, 'C1': 3989, 'C2': 3914, 'C3': 3438, 'C4': 2851, 'C5': 2182, 'C6': 1652, 'S2': 3995, 'excluded': 4000}
