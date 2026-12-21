@@ -93,20 +93,43 @@ a 3-AP in S with x ≺ y, so the midpoint rule gives z ≺ y. Contradiction. ∎
 
 ## Corollary 4 (geometric run colourings) — (b)
 
-Let ρ > 1, θ ∈ ℝ, and colour n by the parity of ⌊log_ρ n − θ⌋. If log_ρ 2 is **not an odd integer**, neither
-colour class has a list avoiding monotone 3-APs; in particular this partition is not a solution of #197.
+Let ρ > 1, θ ∈ ℝ, and colour n by the parity of ⌊log_ρ n − θ⌋. **For every ρ > 1 and every phase θ, neither
+colour class has a list avoiding monotone 3-APs;** in particular no alternating geometric run colouring
+(this includes the dyadic partition with any phase) is a solution of #197.
 
-*Proof sketch (full proof in NOTA_197.md, Corolario 6.4).* The runs R_j = [ρ^{j+θ}, ρ^{j+1+θ}) have lengths
-r_j with r_{j+1} − r_j → ∞. Write log_ρ 2 = q + s (q integer, 0 ≤ s < 1). Unless s = 0 and q is odd there is an
-even h ∈ {q, q+1} and a fixed proportion of each run R_j that doubling maps into R_{j+h}, a run of the same
-class. Taking I^k = R_{j+2(k−1)} (k = 1,…,h/2+1), the gap between consecutive ones is the run in between,
-which is shorter than the upper neighbour by more than 3Z for large j; X is taken inside an early run. This
-is the forbidden configuration. ∎
+*Proof.* The runs R_j = {n : ρ^{j+θ} ≤ n < ρ^{j+1+θ}} have lengths r_j with r_{j+1} − r_j → ∞. Write
+log_ρ 2 = q + s (q ≥ 0 integer, 0 ≤ s < 1) and let S be a class, assumed to have such a list. In both cases
+below we take I^k = R_{j+2(k−1)}, k = 1,…,m, for large j of the parity of S: these are intervals of S of length
+≥ Z, the gap between consecutive ones is the run in between, shorter than the upper neighbour by ≥ 3Z, so
+condition 2 holds; and any finite X ⊆ S precedes all sufficiently large elements of S.
 
-(The excluded case ρ = 2^{1/(2k+1)} is claimed, in an unrefereed draft by Lopez that we have not verified,
-by other gadgets; ρ = 2 with the dyadic phase is Kasel's theorem.)
+*Case A: not (s = 0 and q odd).* For n ∈ R_j put ψ(n) = log_ρ n − θ − j ∈ [0,1). Then 2n ∈ R_{j+q} if
+ψ(n) < 1 − s and 2n ∈ R_{j+q+1} otherwise, so there are an even h ∈ {q, q+1} and a non-empty open F ⊂ [0,1)
+with ψ(n) ∈ F ⟹ 2n ∈ R_{j+h}. Fix a closed F' ⊂ F of positive length, m = h/2+1, 2^D ≥ 2m, Z = 15·4^D, X ⊆ S
+with all residues mod 2^D, K = max X. Then Y = {n ∈ R_j : ψ(n) ∈ F'} has length → ∞ and 2y − x ∈ R_{j+h} = I^m
+for y ∈ Y, x ∈ X. This is condition 3.
 
-## Generalised version (statements; proofs in NOTA_197.md §6.B) — (b)
+*Case B: s = 0 and q odd (ρ^q = 2).* Let m = (q+1)/2, 2^D ≥ 2m, Z = 15·4^D, and X ⊆ S with all residues
+mod 2^D and **min X ≥ 2Z + 2**; K = max X. Let a_j = min R_j = ⌈ρ^{j+θ}⌉; since ρ^{j+q+θ} = 2ρ^{j+θ},
+2a_j − 1 ≤ a_{j+q} ≤ 2a_j. Let Y = [a_j, a_j + Z − 1] ⊆ R_j. For y ∈ Y, x ∈ X:
+2y − x ≤ 2(a_j+Z−1) − (2Z+2) = 2a_j − 4 < a_{j+q} and 2y − x ≥ 2a_j − K ≥ a_{j+q} − r_{j+q−1} = a_{j+q−1} once
+r_{j+q−1} ≥ K. So 2y − x ∈ R_{j+q−1} = I^m, a run of S since q − 1 is even (for q = 1, i.e. ρ = 2, m = 1 and
+I^m = I¹ = R_j). This is condition 3.
+
+Either way we have the configuration forbidden by Theorem 3. ∎
+
+The key point of Case B: the early set X may be chosen with all elements ≥ 2Z + 2, and then a far colour
+boundary a carries a doubling window of length Z for one of the two classes whenever the two runs adjacent
+to a have length ≥ Z and the stretch just below 2a is monochromatic — even when doubling always changes the
+colour (NOTA_197.md, Corolario 6.6b).
+
+Relation to prior work (unverified drafts, see README): for ρ ≥ 2 every run contains an interval [P, 2P−1], so
+the statement already follows from Lopez's "Corollary I"; for ρ = 2 with the dyadic phase Kasel proved that
+the partition is not a solution; ρ = 2^{1/(2k+1)}, k ≥ 1, is Lopez's Theorem 7.2 and ρ > √3 his "run
+colourings" result. The range 1 < ρ ≤ √3 with log_ρ 2 not an odd integer does not appear there, as far as we
+know; the proof above is uniform.
+
+## Generalised version (informal statements; precise hypotheses and proofs in NOTA_197.md §6.B) — (b)
 
 * **Lemma (alternation).** If a₁<a₂<a₃<a₄ is an AP in S then a₁ ≺ a₂ ⟺ a₃ ≺ a₄.
 * **Theorem 6.9.** The chain theorem remains true (with Z ≥ 16·8^D) when consecutive intervals of the chain,
@@ -127,9 +150,11 @@ None of these is part of the proofs; outputs are in `experiments/results/`.
 * `chain_m1.py`: Theorem 3 at its stated constants (m = 1, D = 1, Z = 60): S = {1,2} ∪ [a, 2a+117] with 1, 2
   before [a, a+59] has no 3-AP-free order for a = 100, 200, 333 (SAT, CaDiCaL).
 * `hole_test2.py`: [150,200) ∪ [200+g, 340] with the relations "2y − a before y" (a ∈ {0,1}) has no order for
-  holes g ≤ 60 and has one for g ≥ 61; at double scale the threshold is 132/133.
+  the tested holes g ≤ 60 and has one for the tested g ≥ 61 (61, 62, 65, 70, 80); at double scale: none for
+  100, 120, 132, one for 133, 140.
 * `geo_runs.py`: for ρ = 1.5, 1.3, 1.19, √2, 2^{1/3} neither class of the geometric colouring restricted to
-  [1,n] (n between 400 and 720) has a 3-AP-free order with the elements ≤ 12 before those ≥ 40.
+  [1,n] (n between 400 and 720) has a 3-AP-free order with the elements ≤ 12 before those ≥ 40; for ρ = 2
+  (n = 600) the same with ≤ 31 before ≥ 64 and with ≤ 63 before ≥ 128.
 * `m23_test.py`, `m234_test.py`: the configurations of Corollary 6.10 with a hole.
 * Independent reviewer scripts (other encodings / non-SAT checkers) are in `experiments/review_scratch*/`.
 

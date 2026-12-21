@@ -23,8 +23,10 @@ which can be listed (as a sequence of order type ω) with no monotone 3-term ari
    an explicit margin) than one of its two neighbours and which carries a "doubling window" from I¹ to I^m
    (a stretch Y ⊆ I¹ with 2y − x ∈ I^m for early elements x). This is a hole-tolerant version of the known
    interval gadget.
-2. **Corollary 6.4 — (b).** The colouring of n by the parity of ⌊log_ρ n − θ⌋ (alternately coloured geometric
-   runs) is not a solution for any ρ > 1 such that log_ρ 2 is not an odd integer.
+2. **Corollary 6.4 — (b).** For every ρ > 1 and every phase θ, neither class of the colouring of n by the
+   parity of ⌊log_ρ n − θ⌋ (alternately coloured geometric runs; includes the dyadic partition with any phase)
+   has a list avoiding monotone 3-APs. So no such colouring is a solution. (For ρ ≥ 2 this already follows
+   from Lopez's Corollary I; the range 1 < ρ ≤ √3 with log_ρ 2 not an odd integer is, as far as we know, new.)
 3. **Generalised chain theorem (Theorem 6.9) and Corollary 6.10 — (b).** Links through 4-term progressions
    and arbitrary "inversion families"; three forbidden configurations for run colourings (y–2y, y–2y–3y,
    y–2y–3y–4y with the relevant runs linked).

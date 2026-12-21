@@ -59,3 +59,11 @@ a=100: |S|=220 orderable=False 1.7s
 a=200: |S|=320 orderable=False 6.4s
 a=333: |S|=453 orderable=False 19.5s
 control without the early constraint: orderable = True
+$ python geo_runs.py 2.0 600 31 64
+rho 2.0 run starts: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
+  class 0: |S|=341 orderable=False 7.2s
+  class 1: |S|=259 orderable=False 3.4s
+$ python geo_runs.py 2.0 600 63 128   (same colouring, larger early set)
+rho 2.0 run starts: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
+  class 0: |S|=341 orderable=False 7.5s
+  class 1: |S|=259 orderable=False 2.8s

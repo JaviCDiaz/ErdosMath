@@ -2,10 +2,10 @@
 
 **Estado: resultados parciales. El problema #197 sigue abierto; esta nota NO lo resuelve.**
 
-Versión v6 — 2026-12-21. Publicada en https://github.com/JaviCDiaz/erdos-197-chain-theorem (sin revisión
+Versión v7 — 2026-12-21. Publicada en https://github.com/JaviCDiaz/erdos-197-chain-theorem (sin revisión
 humana; producida con un modelo de IA, véase el README). Las secciones 1–5 pasaron tres rondas de revisión adversarial y la
-sección 6 (hasta el Corolario 6.6) tres rondas con otro revisor, sin objeciones abiertas. La subsección 6.B
-(Teorema 6.9, Corolario 6.10) pasó dos rondas más con ese mismo revisor (§9).
+sección 6 seis rondas con otro revisor (tres hasta el Corolario 6.6, dos para la subsección 6.B y una para el
+caso B de 6.4 y el Corolario 6.6b, añadidos en la v7); todas terminaron sin objeciones abiertas (§9).
 
 ## 0. Resumen
 
@@ -33,9 +33,10 @@ términos. Esta nota contiene:
    *teorema de la cadena*: un "gadget de intervalo tolerante a huecos" que prohíbe cadenas de intervalos de
    una clase, unidos por huecos más cortos que uno de sus vecinos, que lleguen de y a 2y. Consecuencia:
    **la coloración por rachas geométricas alternas (paridad de ⌊log_ρ n − θ⌋) no es solución para ningún ρ > 1
-   tal que log_ρ 2 no sea un entero impar** (Corolario 6.4; el caso restante, ρ = 2^{1/(2k+1)}, lo cubren según
-   su borrador resultados de Lopez no verificados aquí: el Teorema 7.2 para k ≥ 1 y "Run colourings" para
-   ρ = 2). Los Corolarios 6.5 y 6.6 dan una condición necesaria para
+   y ninguna fase θ; de hecho ninguna de sus dos clases es permutable** (Corolario 6.4; incluye la partición
+   diádica con cualquier fase). El Corolario 6.6b muestra que una frontera de color lejana produce una ventana
+   de longitud Z para una de las dos clases siempre que las rachas adyacentes sean largas y el tramo justo
+   debajo del doble de la frontera sea monocromático. Los Corolarios 6.5 y 6.6 dan una condición necesaria para
    coloraciones por rachas y excluyen las de longitudes con r_{j+1} − r_j → ∞ bajo hipótesis explícitas (número
    acotado de rachas por octava y ventanas de duplicación largas); no excluyen todas las coloraciones por
    rachas crecientes.
@@ -401,31 +402,43 @@ hay alguno porque N ≥ 2m > j —, y de entre ellos el de menor rango en O_{j+1
 Por transitividad y ≺ z. Pero x < y < z = 2y − x es una 3-AP en S con x ≺ y, y la regla del punto medio da
 z ≺ y. Contradicción. ∎
 
-**Corolario 6.4 (rachas geométricas).** Sean ρ > 1 y θ ∈ ℝ, y sea χ(n) la paridad de ⌊log_ρ n − θ⌋. Si log_ρ 2
-no es un entero impar, la partición de ℕ en las dos clases de χ no es una solución de #197.
-(Comparación con el borrador de Lopez, véase §1; nada de esto se ha verificado aquí. El caso excluido,
-log_ρ 2 = 2k+1, corresponde a su Teorema 7.2 si k ≥ 1 y, si k = 0 (ρ = 2), a su resultado "Run colourings"
-(ρ > √3; para la fase diádica, también Kasel); si ambos son correctos, ninguna coloración por rachas
-geométricas alternas es solución. Para ρ > √3 la conclusión ya se seguiría de su resultado "Run colourings". El rango
-1 < ρ ≤ √3 con log_ρ 2 no entero impar no aparece, que sepamos, en ese borrador; contiene patrones de
-periodo 2·log₂ ρ ∈ (1/2, 1), rango en el que su barrido no eliminaba ningún patrón muestreado.)
+**Corolario 6.4 (rachas geométricas).** Sean ρ > 1 y θ ∈ ℝ, y sea χ(n) la paridad de ⌊log_ρ n − θ⌋. Ninguna de
+las dos clases de χ es permutable; en particular, la partición de ℕ en las clases de χ no es una solución de
+#197, para ningún ρ > 1 y ninguna fase θ.
+(Comparación con trabajos previos, véase §1; nada de ello se ha verificado aquí. Para ρ ≥ 2 toda racha
+contiene un intervalo [P, 2P − 1], así que "ninguna clase es permutable" ya se sigue en dos líneas del
+Corolario I de Lopez; para ρ = 2 con la fase diádica, Kasel prueba que la partición no es solución. Para
+ρ = 2^{1/(2k+1)}, k ≥ 1, el resultado corresponde al Teorema 7.2 del borrador de Lopez ("ninguna clase es
+permutable"), y para ρ > √3 a su resultado "Run colourings" ("no ambas clases permutables"). El rango 1 < ρ ≤ √3 con log_ρ 2 no entero impar no
+aparece, que sepamos, en esos trabajos. La demostración que sigue es uniforme y sólo depende de Sharma.)
 
 *Demostración.* Las rachas son R_j = {n : ρ^{j+θ} ≤ n < ρ^{j+1+θ}}, de longitud r_j = (ρ−1)ρ^{j+θ} + O(1), y
-r_{j+1} − r_j → ∞. Sea log_ρ 2 = q + s con q entero ≥ 0 y 0 ≤ s < 1, y pongamos ψ(n) = log_ρ n − θ − j ∈ [0,1)
-para n ∈ R_j. Entonces 2n ∈ R_{j+q} si ψ(n) < 1 − s y 2n ∈ R_{j+q+1} si ψ(n) ≥ 1 − s. Por hipótesis no ocurre
-(s = 0 y q impar), así que hay un entero par h ∈ {q, q+1} y un intervalo abierto no vacío F ⊂ [0,1) (F = (0, 1−s)
-si h = q; F = (1−s, 1) si h = q+1) tal que ψ(n) ∈ F implica 2n ∈ R_{j+h}. Fijemos un subintervalo cerrado
-F' ⊂ F de longitud positiva. Tomemos m = h/2 + 1, D con 2^D ≥ 2m, Z = 15·4^D, y una clase S de χ; S contiene
-alguna racha de longitud ≥ 2^D, de la que tomamos X (un representante de cada residuo módulo 2^D), y K = máx X.
-Supongamos que S tiene una lista sin 3-AP monótonas. Para j grande de la paridad de S:
- – I^k := R_{j+2(k−1)}, k = 1..m, son intervalos de S de longitud ≥ Z;
- – el hueco entre I^k e I^{k+1} es la racha R_{j+2k−1}, y r_{j+2k} − r_{j+2k−1} ≥ 3Z: se cumple (ii);
- – Y := {n ∈ R_j : ψ(n) ∈ F'} es un intervalo de longitud → ∞ con j, y para y ∈ Y, x ∈ X (1 ≤ x ≤ K) el
-   punto 2y − x está en R_{j+h} = I^m, porque 2y lo está con ψ(2y) (medido en R_{j+h}) a distancia positiva
-   fija de los extremos y K es constante;
- – todo x ∈ X precede a todo y ∈ Y, porque X es finito y la lista es de tipo ω.
-Esto es una configuración prohibida por el Teorema 6.3. Como vale para las dos clases, ninguna es
-permutable. ∎
+r_{j+1} − r_j → ∞. Sea log_ρ 2 = q + s con q entero ≥ 0 y 0 ≤ s < 1, y sea S una clase de χ; supongamos que S
+tiene una lista sin 3-AP monótonas. En los dos casos siguientes se construye, para j grande de la paridad de
+S, una configuración prohibida por el Teorema 6.3 formada por rachas I^k := R_{j+2(k−1)}, k = 1,…,m: son
+intervalos de S de longitud ≥ Z, y el hueco entre I^k e I^{k+1} es la racha R_{j+2k−1}, con
+r_{j+2k} − r_{j+2k−1} ≥ 3Z, de modo que (ii) se cumple por la Observación. Además, todo conjunto finito X ⊆ S
+precede a todo elemento suficientemente grande de S, porque la lista es de tipo ω.
+
+*Caso A: no ocurre (s = 0 y q impar).* Pongamos ψ(n) = log_ρ n − θ − j ∈ [0,1) para n ∈ R_j. Entonces
+2n ∈ R_{j+q} si ψ(n) < 1 − s y 2n ∈ R_{j+q+1} si ψ(n) ≥ 1 − s. Hay un entero par h ∈ {q, q+1} y un intervalo
+abierto no vacío F ⊂ [0,1) (F = (0, 1−s) si h = q; F = (1−s, 1) si h = q+1) tal que ψ(n) ∈ F implica
+2n ∈ R_{j+h}. Fijemos un subintervalo cerrado F' ⊂ F de longitud positiva, m = h/2 + 1, D con 2^D ≥ 2m,
+Z = 15·4^D, y X ⊆ S con un representante de cada residuo módulo 2^D (S contiene rachas de longitud ≥ 2^D);
+K = máx X. Sea Y := {n ∈ R_j : ψ(n) ∈ F'}: es un intervalo de longitud → ∞ con j, y para y ∈ Y, x ∈ X el punto
+2y − x está en R_{j+h} = I^m, porque 2y lo está con ψ(2y) (medido en R_{j+h}) a distancia positiva fija de los
+extremos y K es constante. Se cumple (iii).
+
+*Caso B: s = 0 y q impar (es decir, ρ^q = 2).* Sean m = (q+1)/2, D con 2^D ≥ 2m, Z = 15·4^D, y X ⊆ S con un
+representante de cada residuo módulo 2^D y **mín X ≥ 2Z + 2** (existe: S contiene rachas de longitud ≥ 2^D por
+encima de 2Z + 2); K = máx X. Sea a_j = mín R_j = ⌈ρ^{j+θ}⌉. Como ρ^{j+q+θ} = 2ρ^{j+θ} y a_j − 1 < ρ^{j+θ} ≤ a_j,
+se tiene 2a_j − 1 ≤ a_{j+q} ≤ 2a_j. Sea Y := [a_j, a_j + Z − 1] ⊆ R_j. Para y ∈ Y, x ∈ X:
+2y − x ≤ 2(a_j + Z − 1) − (2Z + 2) = 2a_j − 4 < a_{j+q}, y 2y − x ≥ 2a_j − K ≥ a_{j+q} − r_{j+q−1} = a_{j+q−1} en
+cuanto r_{j+q−1} ≥ K. Luego 2y − x ∈ R_{j+q−1} = I^m (q − 1 es par, así que es una racha de S; si q = 1, m = 1
+e I^m = I¹ = R_j). Se cumple (iii).
+
+En ambos casos se obtiene una configuración prohibida por el Teorema 6.3. Como el argumento vale para las dos
+clases, ninguna es permutable. ∎
 
 **Corolario 6.5 (condición necesaria para coloraciones por rachas).** Sea (A,B) una solución, c una de sus
 clases, y m ≥ 2, D, Z como en 6.3. Sean I¹ < ⋯ < I^m rachas (intervalos maximales) consecutivas de c, todas de
@@ -453,6 +466,27 @@ Y ⊆ R_j =: I¹ con 2Y − X ⊆ 2Y − [0,L] ⊆ R_{j'} =: I^m (j' ≥ j, pues
 son I¹ < ⋯ < I^m con m ≤ m_0 por (b) (todas cortan a [mín Y, 2·mín Y]), luego 2^D ≥ 2m. Si m = 1 hay
 contradicción con 6.3 directamente; si m ≥ 2, cada racha intermedia R_i cumple r_i ≤ r_{i+1} − 3Z, contra 6.5. ∎
 
+**Corolario 6.6b (ventana de frontera).** Sea S una clase de una solución, m, D, Z como en 6.3, y X ⊆ S con un
+representante de cada clase módulo 2^D y mín X ≥ 2Z + 2; sea K = máx X. Sea a > K + Z un entero tal que todo
+x ∈ X precede a todo elemento de S que sea ≥ a − Z, y sean I¹ < ⋯ < I^m intervalos de S que cumplen (i) y (ii)
+de 6.3. Entonces no puede ocurrir ninguna de las dos situaciones siguientes:
+ (inf) [a, a + Z − 1] ⊆ I¹ y [2a − K, 2a − 4] ⊆ I^m;
+ (sup) [a − Z, a − 1] ⊆ I¹ y [2a − 2Z − K, 2a − 2Z − 4] ⊆ I^m.
+
+*Demostración.* En (inf) se toma Y = [a, a+Z−1]: para y ∈ Y, x ∈ X, 2a − K ≤ 2y − x ≤ 2(a+Z−1) − (2Z+2) = 2a − 4.
+En (sup) se toma Y = [a−Z, a−1]: 2a − 2Z − K ≤ 2y − x ≤ 2(a−1) − (2Z+2) = 2a − 2Z − 4. En ambos casos
+máx X < mín Y, X precede a Y y 2y − x ∈ I^m: es (iii) de 6.3. ∎
+
+*Lectura.* Sea a el primer elemento de una racha R de la clase c, precedida por una racha R⁻ de la otra clase,
+ambas de longitud ≥ Z, y supóngase que el tramo [2a − 2Z − K, 2a − 4] (justo debajo de 2a) es monocromático,
+de clase c*. Si c* = c, hay una ventana desde el principio de R hasta ese tramo (inf); si c* es la otra
+clase, la hay desde el final de R⁻ (sup). En cualquiera de los dos casos, la racha de clase c* adyacente a la
+frontera a y la racha de clase c* que contiene el tramo **no pueden estar unidas por una cadena de enlaces**.
+Así, bajo esas hipótesis (rachas adyacentes de longitud ≥ Z y tramo monocromático bajo 2a) toda frontera lejana
+produce una ventana de longitud Z para una de las dos clases, también en las coloraciones en las que duplicar
+cambia siempre de clase; el caso B de 6.4 es un ejemplo. Si hay otra frontera dentro del tramo, el corolario no
+dice nada.
+
 **Comprobaciones por SAT (no forman parte de la demostración; salidas con sus órdenes de ejecución en
 `results/chain_checks.txt`).** (a) `chain_m1.py`: en las constantes del enunciado con m = 1, D = 1, Z = 60, S = {1,2} ∪ [a, 2a+117],
 Y = [a, a+59], con 1 y 2 anteriores a todo Y, no admite orden sin 3-AP para a = 100, 200, 333; el revisor
@@ -462,8 +496,9 @@ subinstancias insatisfacibles; un solo solver, sin certificados). (b) `hole_test
 62, 65, 70, 80; a escala doble, [300,400) ∪ [400+g, 680], no hay orden para g = 100, 120, 132 (racha superior
 149) y sí para g = 133, 140. El cociente hueco/racha superior en el umbral pasa de 0.74 a 0.89; esto es
 compatible con 6.3, que garantiza la no existencia de orden cuando el hueco es ≤ racha superior − 3Z. (c) `geo_runs.py`: para ρ = 1.5, 1.3,
-1.19, √2 y también 2^{1/3} (caso este último no cubierto por 6.4), ninguna de las dos clases de la coloración geométrica restringida a [1,n] (n entre 400 y
-720) admite un orden sin 3-AP en el que los elementos ≤ 12 precedan a los ≥ 40. Las constantes del Teorema
+1.19, √2 (caso A de 6.4) y para 2^{1/3} y 2 (caso B), ninguna de las dos clases de la coloración geométrica restringida a [1,n] (n entre 400 y
+720) admite un orden sin 3-AP en el que los elementos ≤ 12 precedan a los ≥ 40 (para ρ = 2: los ≤ 31 antes que
+los ≥ 64, y los ≤ 63 antes que los ≥ 128). Las constantes del Teorema
 6.3 no están optimizadas.
 
 **Relación con trabajos previos (según §1; no verificado).** Para m = 1 el Teorema 6.3 es del mismo tipo que
@@ -646,7 +681,7 @@ Carpeta `experiments/` (salidas en `experiments/results/`):
 | `sat_cuts.py` | Pregunta 2 | `sat_cuts.txt` |
 | `check_thmI.py 8 40` | control del Teorema I citado | — |
 | `chain_m1.py`, `hole_gadget.py`, `hole_test2.py` | controles del Teorema 6.3 (constantes del enunciado con m = 1; huecos) | `chain_checks.txt` (con las órdenes) |
-| `geo_runs.py rho n E F` | control del Corolario 6.4 (E = 12, F = 40) | `chain_checks.txt` |
+| `geo_runs.py rho n E F` | control del Corolario 6.4 (E = 12, F = 40; para ρ = 2: 31/64 y 63/128) | `chain_checks.txt` |
 | `m23_test.py`, `m234_test.py` | controles del Corolario 6.10 | `config_checks.txt` (con las órdenes) |
 | `gen_patterns.py` | genera la muestra de patrones (semilla 2026) | `random_patterns.txt` |
 | `config_scan.py`, `none_robust.py` | exploración macroscópica de patrones (6.B); leen la muestra por la entrada estándar | `config_scan_random.txt`, `none_robust.txt` |
@@ -702,3 +737,9 @@ de SAT.
 
 Subsección 6.B, ronda 2 (mismo revisor): confirmadas las correcciones y la frase sobre los 33 patrones no
 excluidos; sin objeciones abiertas.
+
+Versión v7 (caso B del Corolario 6.4 y Corolario 6.6b), una ronda con el mismo revisor: sin errores; comprobó
+el caso B línea a línea, numéricamente (996 configuraciones) y por SAT (ρ = 2 y 2^{1/3} con varias fases;
+instancias en las constantes del enunciado con m = 1). Objeciones menores atendidas: la frase "toda frontera
+lejana produce una ventana" omitía las hipótesis (añadidas); la comparación con trabajos previos no decía que
+para ρ ≥ 2 el resultado ya se sigue del Corolario I de Lopez (añadido); estado de revisión en la cabecera.
