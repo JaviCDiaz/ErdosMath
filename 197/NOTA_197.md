@@ -2,8 +2,8 @@
 
 **Estado: resultados parciales. El problema #197 sigue abierto; esta nota NO lo resuelve.**
 
-Versión v8 (borrador local, 2026-12-21; añade 6.C y 6.D, que pasaron una revisión adversarial aparte, §9). La
-versión publicada en https://github.com/JaviCDiaz/ErdosMath (carpeta 197/) es la v7, sin 6.C ni 6.D (sin revisión
+Versión v8 — 2026-12-22 (añade 6.C y 6.D, que pasaron una revisión adversarial aparte, §9). Publicada en
+https://github.com/JaviCDiaz/ErdosMath (carpeta 197/) (sin revisión
 humana; producida con un modelo de IA, véase el README). Las secciones 1–5 pasaron tres rondas de revisión adversarial y la
 sección 6 seis rondas con otro revisor (tres hasta el Corolario 6.6, dos para la subsección 6.B y una para el
 caso B de 6.4 y el Corolario 6.6b, añadidos en la v7); todas terminaron sin objeciones abiertas (§9).
@@ -977,7 +977,8 @@ Carpeta `experiments/` (salidas en `experiments/results/`):
 
 La carpeta `experiments/review_scratch/` contiene los programas independientes escritos por el revisor
 (codificación propia, comprobador sin SAT, barridos), que reprodujeron los valores de c ≤ 5/2 y los 20
-valores de la tabla de 4.3.
+valores de la tabla de 4.3. `experiments/review_scratch2/` y `experiments/review_scratch3/` contienen los de los
+revisores de la sección 6 (hasta 6.B) y de 6.C–6.D, con sus salidas.
 
 ## 9. Historial de revisión
 

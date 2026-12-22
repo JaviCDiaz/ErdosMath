@@ -5,7 +5,7 @@ Work on open problems of Paul Erdős, one folder per problem number
 
 | folder | problem | status of the work here |
 |---|---|---|
-| [197/](197/) | #197 — can ℕ be split into two sets, each listable with no monotone 3-term arithmetic progression? | **Partial results** (problem still open): a gap-tolerant "chain theorem" and corollaries, with code |
+| [197/](197/) | #197 — can ℕ be split into two sets, each listable with no monotone 3-term arithmetic progression? | **Partial results** (problem still open): a gap-tolerant "chain theorem", progression links, and exclusion of several families of run colourings, with code |
 
 Everything here is unrefereed. The mathematics, code and write-ups were produced with an AI model
 (Claude, Anthropic) in sessions directed by JaviDev, and reviewed adversarially by AI reviewer agents only;

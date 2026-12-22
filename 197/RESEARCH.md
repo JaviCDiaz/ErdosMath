@@ -259,7 +259,7 @@ resueltas; ronda 3: SIN OBJECIONES ABIERTAS.
   monocromático bajo 2a, una de las dos clases tiene una ventana; así las coloraciones "duplicar cambia de
   clase" también tienen ventanas largas.
 
-### Sesión 4b: enlaces derivados (nota v8, borrador LOCAL, sin publicar)
+### Sesión 4b: enlaces derivados (nota v8; subida al repositorio el 2026-12-22 con permiso expreso del usuario)
 El usuario pidió continuar con los enlaces derivados y **no publicar nada nuevo sin avisarle antes**.
 
 - **Formulación correcta del "cierre por 3-AP".** Reflejar una pareja (t,v) por cualquiera de sus extremos
@@ -314,7 +314,8 @@ El usuario pidió continuar con los enlaces derivados y **no publicar nada nuevo
 
 ## Siguiente paso concreto
 
-1. Cerrar la revisión adversarial de 6.C y 6.D (nota v8) y, sólo con permiso del usuario, publicar.
+1. (Hecho) Revisión adversarial de 6.C y 6.D cerrada (tres rondas) y v8 subida al repositorio. No se ha
+   enviado nada nuevo al formulario de erdosproblemaday; `CHAIN_THEOREM.md` aún no recoge 6.C–6.D.
 2. Cálculo de inferencia general (reglas: ventana, árbol, transitividad, reflexión; residuos transformados de
    forma afín), del que 6.13, 6.14 y 6.17 son casos; con búsqueda automática de derivaciones macroscópicas.
    Objetivo: teorema "todo patrón log-periódico de rachas contiene una configuración prohibida" o, al menos,
