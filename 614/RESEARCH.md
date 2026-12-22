@@ -67,6 +67,13 @@ A400628 (ex(n,{C5,K23,pajarita})) de Manyama (6-dic-2026), sin teoremas. primere
    borrado directo.
 3. Conjetura D3: probar ex(n,{C5,K23,pajarita}) ≤ (1/2+o(1))n^{3/2}.
 
+## Publicación
+
+- 2026-12-22: nota v2 subida al repositorio público ErdosMath (carpeta 614/), a petición del usuario.
+- 2026-12-22: enviada por el formulario de erdosproblemaday.com/submit como «resultado parcial verificado»,
+  problema 614, firmado JaviDev, con consentimiento de publicación. Recibo ZTYJ4J; si se publica estará en
+  erdosproblemaday.com/submission/ztyj4j. El veredicto llega por correo; anotarlo aquí cuando llegue.
+
 ## Revisión adversarial
 
 Ronda 1 (2026-12-22): sin FATAL/MAJOR; 9 MINOR resueltas (NOTA_614.md §8). Ronda 2 (confirmación de Lema 3.3 y
