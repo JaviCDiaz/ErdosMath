@@ -312,7 +312,43 @@ El usuario pidió continuar con los enlaces derivados y **no publicar nada nuevo
   estrictas (no hay conjunto de máximos locales admisible módulo 7), así que 6.16 gana el caso k = 7; sí puede
   para k = 6 y 8 ≤ k ≤ 18 (`dup_invariant_M.py`).
 
-## Siguiente paso concreto
+## Sesión 5 (2026-12-22): solución negativa anunciada por terceros
+
+Al retomar el problema hice primero la comprobación de actividad (API de búsqueda de GitHub, `erdos 197`).
+**Hallazgo:** se ha anunciado la respuesta NEGATIVA completa al #197.
+
+- Peilin Liu, *Two enumerations cannot avoid monotone three-term arithmetic progressions*, v1, 13-dic-2026
+  (`peilinliu66-dev/number-theory-notes`, JSP-000186; PR 5796 de TheJustinSunPrize/awards, abierto, sin
+  comentarios de revisión a 22-dic).
+- Formalización en Lean 4 de otro autor, 17-dic-2026: `gggggguannau-ux/erdos-197-lean` (18 módulos, ~1,2 MB,
+  ~1 400 teoremas; hecha con OpenAI Codex). Teorema final `Erdos197.erdos_197 : ¬ ∃ A B, IsCompl A B ∧ …`,
+  negación literal del enunciado de formal-conjectures; además `any_ranks` (dos colores y posiciones inyectivas
+  por color ⇒ progresión monocromática ordenada), que cubre clases finitas o vacías. Su PR (5849) se cerró por
+  un requisito de autoría del repositorio de premios, no por una objeción matemática.
+- El README cita también un argumento escrito alternativo (Cinna Davis). `alvarocv04/erdos-197` (20-dic) aún
+  dice que el problema está abierto.
+
+**Qué comprobé yo (solo lectura, sin compilar):** el enunciado final coincide; las definiciones de AP están
+copiadas en `Statement.lean`; no hay `sorry`, `admit`, axiomas propios, `native_decide`, `unsafe` ni
+metaprogramación; `lakefile.toml` fija Mathlib al repositorio oficial (rev `db584cd6…`), Lean 4.33.0.
+**Qué NO comprobé:** que compile (no ejecuto código de terceros descargado) ni el argumento de Liu.
+La base de teorth seguía marcando #197 como abierto el 22-dic-2026.
+
+**Consecuencias para nuestro trabajo (si la demostración es correcta):**
+- Todo lo de la forma "ninguna coloración del tipo X es solución" queda subsumido (cor. 6.4, 6.10, 6.14–6.17
+  aplicados a particiones; umbrales de retardo; exploración de patrones).
+- Los teoremas 6.3, 6.9, 6.13 y los lemas 6.11–6.12 hablan de UN conjunto con lista sin progresiones monótonas
+  y siguen teniendo contenido (estructura de conjuntos permutables).
+- La nota v8 se subió el 22-dic diciendo "problema abierto" sin conocer esto. He preparado en local una nota
+  de actualización en `197/README.md` y en el índice, subida al repositorio el 2026-12-22 con permiso expreso
+  del usuario ("Sube la corrección").
+- Los "siguientes pasos" de abajo pierden casi todo su valor: no seguir con ellos salvo que la demostración
+  anunciada resulte fallida.
+
+Para confirmar la demostración (lo debe hacer el usuario en su máquina, ~1 h, descarga Mathlib):
+`git clone https://github.com/gggggguannau-ux/erdos-197-lean && cd erdos-197-lean && lake exe cache get && lake build Solution && lake env lean -DwarningAsError=true Solution.lean`
+
+## Siguiente paso concreto (anterior a la sesión 5; ver arriba)
 
 1. (Hecho) Revisión adversarial de 6.C y 6.D cerrada (tres rondas) y v8 subida al repositorio. No se ha
    enviado nada nuevo al formulario de erdosproblemaday; `CHAIN_THEOREM.md` aún no recoge 6.C–6.D.

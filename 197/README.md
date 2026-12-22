@@ -1,6 +1,20 @@
 # Erdős problem #197 — partial results: a gap-tolerant "chain theorem"
 
-**Status: partial results. Problem #197 is still open; nothing here settles it.**
+**Status: partial results; nothing here settles the problem.**
+
+> **Update, 22 December 2026.** After this note was written we found that a full **negative answer** to
+> problem #197 has been announced: Peilin Liu, *Two enumerations cannot avoid monotone three-term arithmetic
+> progressions* (version 1, 13 December 2026, [manuscript](https://github.com/peilinliu66-dev/number-theory-notes/blob/0a3d2157e9585f0a004c92f7a3e72e67188fbe49/JSP-000186.pdf)),
+> with a Lean 4 formalization by another author ([gggggguannau-ux/erdos-197-lean](https://github.com/gggggguannau-ux/erdos-197-lean),
+> 17 December 2026) whose final theorem is the negation of the Formal Conjectures statement. We did not know
+> of either when writing the note below, which calls the problem open. **We have not verified the claim**: we
+> read the Lean sources as text (statement matches; no `sorry`, extra axioms or `native_decide`; Mathlib pinned
+> to the official repository) but did not build them, and we know of no independent confirmation yet; the
+> community database still listed the problem as open on 22 December 2026.
+> If the claim is correct, every statement below of the form "no colouring of type X is a solution"
+> (Corollaries 6.4, 6.10, 6.14–6.17 as applied to partitions, and items 6–9) is subsumed by it. The theorems
+> themselves (6.3, 6.9, 6.13 and Lemmas 6.11–6.12) are statements about a single set that has a list without
+> monotone 3-term progressions, and keep their content as structural facts about such sets.
 
 Problem #197 (Erdős–Graham; Davis–Entringer–Graham–Simmons 1977): can ℕ be partitioned into two sets, each of
 which can be listed (as a sequence of order type ω) with no monotone 3-term arithmetic progression?
