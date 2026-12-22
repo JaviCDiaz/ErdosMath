@@ -1,0 +1,8 @@
+m=6 c=7 excess>=6: INFEASIBLE  t=0.1s
+m=6 c=8 excess>=6: INFEASIBLE  t=0.4s
+m=7 c=8 excess>=10: INFEASIBLE  t=0.1s
+m=7 c=9 excess>=10: INFEASIBLE  t=0.5s
+m=7 c=10 excess>=10: INFEASIBLE  t=124.7s
+m=8 c=9 excess>=15: INFEASIBLE  t=0.1s
+m=8 c=10 excess>=15: INFEASIBLE  t=0.4s
+m=8 c=11 excess>=15: INFEASIBLE  t=91.1s

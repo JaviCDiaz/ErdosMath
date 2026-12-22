@@ -1,3 +1,6 @@
 python-sat>=1.8
 numpy
 pypdf
+ortools>=9.10
+networkx
+scipy
