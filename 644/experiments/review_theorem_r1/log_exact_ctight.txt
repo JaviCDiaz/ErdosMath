@@ -1,0 +1,1 @@
+ctight seed 77 instances 806048 proof cases {'C': 444156, "C'": 361892} MILP {} time 150s

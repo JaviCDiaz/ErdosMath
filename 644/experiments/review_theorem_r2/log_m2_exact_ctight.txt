@@ -1,0 +1,1 @@
+ctight seed 22 n 372733 cases {'C': 205352, "C'": 167381} MILP {} {'0 in X': 510, '1 in X': 476, '|X|=1': 0, 'some u_j=0': 0, 'some u_j<3/4': 0} 140s

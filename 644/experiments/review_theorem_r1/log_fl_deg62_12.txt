@@ -1,0 +1,1 @@
+mode deg62 seed 12: 603 families, bad seven: {'yes': 603, 'no': 0, 'unknown': 0}, sizes {'n<9k/4': 552, 'n>=9k/4': 51}, max ILP time 5.2s, total 150s

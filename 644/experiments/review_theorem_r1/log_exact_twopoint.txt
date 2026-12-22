@@ -1,0 +1,1 @@
+twopoint seed 77 instances 239956 proof cases {'F2': 67621, 'F1': 164248, 'C': 6945, "C'": 1142} MILP {} time 150s

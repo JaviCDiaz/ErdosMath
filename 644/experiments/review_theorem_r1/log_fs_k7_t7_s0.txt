@@ -1,0 +1,1 @@
+k=7 t=7 slice 0/1: S done 219 of 219, {'cached': 454, 'yes': 24, 'no': 0, 'unknown': 0}, time 3s

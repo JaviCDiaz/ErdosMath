@@ -1,0 +1,1 @@
+k=10 t=9 slice -1/1: S done 66 of 66, {'cached': 91, 'yes': 82, 'no': 0, 'unknown': 0}, time 5s

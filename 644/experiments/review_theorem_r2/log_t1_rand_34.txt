@@ -1,0 +1,1 @@
+random seed 34 : {'families': 29858, 'explicit sets': 19155, '0 or k in S': 23936, '|S|=1': 3126, 'some n_j=0': 614, 'some 0<n_j<10': 5648, "some u'_j=0": 6720, 'tau_sym checked': 13096} cases {'S1': 26504, 'F1': 1901, 'F2': 1222, "C'": 89, 'C': 142} FAILURES 0 [] 150s

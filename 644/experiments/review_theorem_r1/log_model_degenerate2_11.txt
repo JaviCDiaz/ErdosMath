@@ -1,0 +1,1 @@
+degenerate2 seed 11 instances 370 proof cases {'F1': 273, 'F2': 97} MILP {'feasible': 370} time 150s

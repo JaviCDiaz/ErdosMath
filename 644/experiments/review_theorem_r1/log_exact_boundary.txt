@@ -1,0 +1,1 @@
+boundary seed 77 instances 844468 proof cases {'F1': 284792, 'S1': 498669, 'F2': 50863, "C'": 3145, 'C': 6999} MILP {} time 150s

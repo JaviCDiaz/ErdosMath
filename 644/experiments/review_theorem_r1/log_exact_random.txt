@@ -1,0 +1,1 @@
+random seed 77 instances 1034064 proof cases {'S1': 1027821, 'F1': 4747, 'F2': 1401, 'C': 78, "C'": 17} MILP {} time 150s

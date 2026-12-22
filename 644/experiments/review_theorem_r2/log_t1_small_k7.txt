@@ -1,0 +1,1 @@
+exhaustive k=7..7, n_j<=34 : {'families': 58551, 'explicit sets': 58551, '0 or k in S': 56220, '|S|=1': 174, 'some n_j=0': 2, 'some 0<n_j<10': 5884, "some u'_j=0": 7786, 'tau_sym checked': 58551} cases {'S1': 58368, 'F1': 149, 'F2': 33, 'C': 1} FAILURES 0 [] 69s

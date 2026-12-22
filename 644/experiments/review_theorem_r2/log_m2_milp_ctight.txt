@@ -1,0 +1,1 @@
+ctight seed 21 n 188 cases {'C': 108, "C'": 80} MILP {'feasible': 127, 'unknown': 61} {'0 in X': 0, '1 in X': 0, '|X|=1': 0, 'some u_j=0': 0, 'some u_j<3/4': 0} 141s

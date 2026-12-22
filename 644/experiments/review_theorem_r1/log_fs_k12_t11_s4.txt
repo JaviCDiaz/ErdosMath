@@ -1,0 +1,1 @@
+k=12 t=11 slice 4/8: S done 1013 of 1013, {'cached': 2532, 'yes': 129, 'no': 0, 'unknown': 0}, time 19s

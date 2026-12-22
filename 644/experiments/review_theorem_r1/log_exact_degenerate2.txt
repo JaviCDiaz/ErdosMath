@@ -1,0 +1,1 @@
+degenerate2 seed 77 instances 142635 proof cases {'F1': 101067, 'F2': 41568} MILP {} time 150s

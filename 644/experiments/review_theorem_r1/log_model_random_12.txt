@@ -1,0 +1,1 @@
+random seed 12 instances 2169 proof cases {'S1': 2159, 'F1': 8, 'F2': 2} MILP {'feasible': 2169} time 150s

@@ -1,0 +1,1 @@
+wide seed 21 n 778 cases {'S1': 769, 'F2': 4, 'F1': 5} MILP {'feasible': 778} {'0 in X': 420, '1 in X': 367, '|X|=1': 315, 'some u_j=0': 87, 'some u_j<3/4': 283} 140s

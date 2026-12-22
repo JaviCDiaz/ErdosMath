@@ -1,0 +1,1 @@
+tau > 3k/4 + 22, k in [60,600], seed 45: bad seven {'yes': 767, 'no': 0, 'unknown': 0}  {'0 or k in S': 545, '|S|=1': 179, 'some n_j=0': 94, 'some 0<n_j<10': 0, 'minimal point': 767}  140s

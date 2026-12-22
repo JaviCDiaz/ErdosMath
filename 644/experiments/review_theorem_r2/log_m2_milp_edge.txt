@@ -1,0 +1,1 @@
+edge seed 21 n 341 cases {'S1': 295, 'F1': 40, 'F2': 6} MILP {'feasible': 335, 'unknown': 6} {'0 in X': 124, '1 in X': 159, '|X|=1': 139, 'some u_j=0': 113, 'some u_j<3/4': 188} 141s

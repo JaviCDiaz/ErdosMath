@@ -1,0 +1,1 @@
+k=11 t=10 slice 3/5: S done 804 of 804, {'cached': 1880, 'yes': 97, 'no': 0, 'unknown': 0}, time 17s

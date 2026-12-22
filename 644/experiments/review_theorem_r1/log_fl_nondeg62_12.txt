@@ -1,0 +1,1 @@
+mode nondeg62 seed 12: 1902 families, bad seven: {'yes': 1902, 'no': 0, 'unknown': 0}, sizes {'n<9k/4': 181, 'n>=9k/4': 1721}, max ILP time 1.2s, total 150s

@@ -1,0 +1,27 @@
+k 8 g 4 N [8, 8] grid profiles 5
+      7  bad7 agree: False (fano False) [tau<=3/4]
+      2  bad7 agree: True (fano False) [tau<=3/4]
+      2  bad7 agree: True (fano True) [tau<=3/4]
+      6  tau ok: finite - k*model = 1
+      5  tau ok: finite - k*model = 2
+   time 33s
+k 8 g 8 N [8, 10] grid profiles 9
+      3  bad7 agree: False (fano False) [tau<=3/4]
+      2  bad7 agree: True (fano False) [tau<=3/4]
+      5  bad7 agree: True (fano True) [tau<=3/4]
+      6  tau ok: finite - k*model = 1
+      4  tau ok: finite - k*model = 2
+   time 131s
+k 8 g 4 N [6, 12] grid profiles 4
+k 8 g 8 N [5, 5, 6] grid profiles 30
+     11  bad7 agree: False (fano False) [tau<=3/4]
+      6  tau ok: finite - k*model = 1
+      5  tau ok: finite - k*model = 2
+   time 17s
+k 12 g 4 N [10, 12] grid profiles 4
+k 12 g 6 N [9, 14] grid profiles 5
+k 12 g 12 N [11, 11] grid profiles 11
+      2  bad7 agree: False (fano False) [tau<=3/4]
+      1  tau ok: finite - k*model = 1
+      1  tau ok: finite - k*model = 2
+   time 221s

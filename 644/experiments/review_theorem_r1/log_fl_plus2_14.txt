@@ -1,0 +1,1 @@
+mode plus seed 14: 1071 families, bad seven: {'yes': 1071, 'no': 0, 'unknown': 0}, sizes {'n<9k/4': 582, 'n>=9k/4': 489}, max ILP time 3.5s, total 150s

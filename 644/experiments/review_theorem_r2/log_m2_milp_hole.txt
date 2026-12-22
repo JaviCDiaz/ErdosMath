@@ -1,0 +1,1 @@
+hole seed 21 n 273 cases {'F1': 195, 'F2': 64, 'C': 11, "C'": 3} MILP {'feasible': 273} {'0 in X': 96, '1 in X': 83, '|X|=1': 0, 'some u_j=0': 0, 'some u_j<3/4': 17} 141s

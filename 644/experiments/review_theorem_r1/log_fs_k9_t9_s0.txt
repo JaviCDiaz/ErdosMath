@@ -1,0 +1,1 @@
+k=9 t=9 slice 0/2: S done 484 of 484, {'cached': 1181, 'yes': 56, 'no': 0, 'unknown': 0}, time 6s
