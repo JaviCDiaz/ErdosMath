@@ -1,6 +1,6 @@
 # Erdős problem #614 — partial results: exact values of f(n,k) near the diagonal
 
-**Status: partial results. Problem #614 is still open; nothing here settles it. Local draft, not published.**
+**Status: partial results. Problem #614 is still open; nothing here settles it. Published 2026-12-22; unrefereed.**
 
 Problem #614 (Erdős; Faudree–Rousseau–Schelp, *Problems in graph theory from Memphis*, 1996): let f(n,k) be the
 minimum number of edges of a graph on n vertices in which every set of k+2 vertices induces a subgraph of

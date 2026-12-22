@@ -2,7 +2,7 @@
 
 **Estado: resultados parciales. El problema #614 sigue abierto; esta nota NO lo resuelve.**
 
-Versión v2 — 2026-12-22 (v1 + Lema 3.3 y correcciones de las rondas 1–2). Borrador local, sin publicar y sin revisión humana. Producido con un modelo de IA
+Versión v2 — 2026-12-22 (v1 + Lema 3.3 y correcciones de las rondas 1–2). Publicada en https://github.com/JaviCDiaz/ErdosMath (carpeta 614/), sin revisión humana. Producido con un modelo de IA
 (Claude, Anthropic) en una sesión dirigida por JaviDev. Historial de revisión adversarial en §8.
 
 ## 0. Enunciado y resumen

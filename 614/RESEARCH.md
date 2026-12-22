@@ -1,6 +1,6 @@
 # RESEARCH.md — Problema de Erdős #614
 
-Última actualización: 2026-12-22 (sesión 1).
+Última actualización: 2026-12-22 (sesión 1). Nota v2 publicada en el repositorio ErdosMath (614/) el 2026-12-22.
 
 ## Elección del problema (2026-12-22)
 
