@@ -81,3 +81,5 @@ de la nueva cota inferior de D(b)): sin FATAL/MAJOR; 6 MINOR resueltas en NOTA v
 
 Pendiente: certificado m = 8, c = 12 con `window_check2.py` (lanzado 2026-12-22, límite 3500 s; salida en
 `experiments/window_check2_m8c12.txt`). Si sale INFEASIBLE, la ventana completa queda verificada también para k = 6.
+Resultado: UNKNOWN tras 3501 s (CP-SAT no decide). k = 6, n = 12 sigue sin certificar; probar otra codificación
+(SAT incremental, búsqueda propia en Rust con poda por el Lema 3.3) o más tiempo.
